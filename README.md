@@ -13,6 +13,7 @@ Display accurate Islamic prayer times on your TRMNL e-ink device or BYOD display
 - **Works Everywhere**: All TRMNL devices and BYOD displays
 - **Easy Setup**: Enter location, choose calculation method, done
 - **Customizable**: 
+  - Active prayer highlight (highlights current prayer from 30m before start until 30m before end)
   - Time format (24-hour or 12-hour)
   - Optional Islamic calendar date (Hijri)
   - Custom plugin title

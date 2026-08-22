@@ -72,3 +72,12 @@
   placeholder: "Prayer Times"
   description: "Override the default 'Prayer Times' title"
   optional: true
+
+# Highlight Active Prayer: Highlight current/upcoming prayer time (optional)
+- keyname: highlight_active_prayer
+  field_type: boolean
+  name: Highlight Active Prayer
+  default: true
+  description: "Highlight the active prayer (from 30 min before it starts until 30 min before it ends)"
+  optional: true
+
