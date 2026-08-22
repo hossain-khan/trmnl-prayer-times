@@ -23,26 +23,26 @@
   {% if prayer_data and timings.Fajr %}
     <div class="flex flex--row flex--wrap flex--center-x gap--medium lg:gap--large p--1 lg:p--2">
       {% comment %} Date Section - Full width at top {% endcomment %}
-      <div class="flex flex--col gap--xsmall text--center p--1 w--full border--h-6">
+      <div class="flex flex--col gap--xsmall text--center p--1 w--full border--h-60">
         <div class="flex flex--row gap--medium flex--center-x flex--center-y">
           <img class="image image-dither w--[90px] h--[90px] lg:w--[120px] lg:h--[120px]" src="{{ icon_praying }}" alt="Praying" style="object-fit: contain;">
           <div class="flex flex--col gap--xsmall">
-            <span class="label label--small lg:label--medium">{{ gregorian.weekday.en }}</span>
+            <span class="label label--small lg:label">{{ gregorian.weekday.en }}</span>
             <span class="value value--large lg:value--xlarge">{{ gregorian.day }}</span>
-            <span class="title title--small lg:title--medium">{{ gregorian.month.en }}</span>
+            <span class="title title--small lg:title">{{ gregorian.month.en }}</span>
           </div>
           {% if show_hijri == "true" or show_hijri == true %}
-          <div class="divider h--8 lg:h--10"></div>
+          <div class="divider--v h--8 lg:h--10"></div>
           <div class="flex flex--col gap--xsmall">
-            <span class="label label--small lg:label--medium">Hijri</span>
+            <span class="label label--small lg:label">Hijri</span>
             <span class="value value--large lg:value--xlarge">{{ hijri.day }}</span>
-            <span class="title title--small lg:title--medium">{{ hijri.month.en }}</span>
+            <span class="title title--small lg:title">{{ hijri.month.en }}</span>
           </div>
           {% endif %}
-          <div class="divider h--8 lg:h--10"></div>
+          <div class="divider--v h--8 lg:h--10"></div>
           <div class="flex flex--col gap--xsmall">
             <img class="image image-dither w--[40px] h--[40px] lg:w--[50px] lg:h--[50px]" src="{{ icon_sunrise }}" alt="Sunrise" style="object-fit: contain; margin: 0 auto;">
-            <span class="label label--small lg:label--medium">Sunrise</span>
+            <span class="label label--small lg:label">Sunrise</span>
             <span class="value value--small lg:value value--tnums" data-value-fit="true">{% if time_format == '12h' %}{% render "format_time_12h", time: sunrise %}{% else %}{{ sunrise }}{% endif %}</span>
           </div>
         </div>
@@ -51,31 +51,31 @@
       {% comment %} Prayer Items - Wrapping with outline {% endcomment %}
       {% comment %} Fajr {% endcomment %}
       <div class="outline flex flex--col flex--center gap--xsmall lg:gap--small p--1 w--min-[100px] lg:w--min-[140px] text--center">
-        <span class="label label--medium lg:label--xlarge label--inverted mt--2">Fajr فجر</span>
+        <span class="label lg:label--xlarge label--inverted mt--2">Fajr فجر</span>
         <span class="value value--large lg:value--xxlarge value--tnums" data-value-fit="true">{% if time_format == '12h' %}{% render "format_time_12h", time: timings.Fajr %}{% else %}{{ timings.Fajr }}{% endif %}</span>
       </div>
 
       {% comment %} Dhuhr {% endcomment %}
       <div class="outline flex flex--col flex--center gap--xsmall lg:gap--small p--1 w--min-[100px] lg:w--min-[140px] text--center">
-        <span class="label label--medium lg:label--xlarge label--inverted mt--2">Dhuhr ظهر</span>
+        <span class="label lg:label--xlarge label--inverted mt--2">Dhuhr ظهر</span>
         <span class="value value--large lg:value--xxlarge value--tnums" data-value-fit="true">{% if time_format == '12h' %}{% render "format_time_12h", time: timings.Dhuhr %}{% else %}{{ timings.Dhuhr }}{% endif %}</span>
       </div>
 
       {% comment %} Asr {% endcomment %}
       <div class="outline flex flex--col flex--center gap--xsmall lg:gap--small p--1 w--min-[100px] lg:w--min-[140px] text--center">
-        <span class="label label--medium lg:label--xlarge label--inverted mt--2">Asr عصر</span>
+        <span class="label lg:label--xlarge label--inverted mt--2">Asr عصر</span>
         <span class="value value--large lg:value--xxlarge value--tnums" data-value-fit="true">{% if time_format == '12h' %}{% render "format_time_12h", time: timings.Asr %}{% else %}{{ timings.Asr }}{% endif %}</span>
       </div>
 
       {% comment %} Maghrib {% endcomment %}
       <div class="outline flex flex--col flex--center gap--xsmall lg:gap--small p--1 w--min-[100px] lg:w--min-[140px] text--center">
-        <span class="label label--medium lg:label--xlarge label--inverted mt--2">Maghrib مغرب</span>
+        <span class="label lg:label--xlarge label--inverted mt--2">Maghrib مغرب</span>
         <span class="value value--large lg:value--xxlarge value--tnums" data-value-fit="true">{% if time_format == '12h' %}{% render "format_time_12h", time: timings.Maghrib %}{% else %}{{ timings.Maghrib }}{% endif %}</span>
       </div>
 
       {% comment %} Isha {% endcomment %}
       <div class="outline flex flex--col flex--center gap--xsmall lg:gap--small p--1 w--min-[100px] lg:w--min-[140px] text--center">
-        <span class="label label--medium lg:label--xlarge label--inverted mt--2">Isha عشاء</span>
+        <span class="label lg:label--xlarge label--inverted mt--2">Isha عشاء</span>
         <span class="value value--large lg:value--xxlarge value--tnums" data-value-fit="true">{% if time_format == '12h' %}{% render "format_time_12h", time: timings.Isha %}{% else %}{{ timings.Isha }}{% endif %}</span>
       </div>
     </div>

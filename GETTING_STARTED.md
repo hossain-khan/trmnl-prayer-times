@@ -103,5 +103,10 @@ data.date.hijri         ← Hijri/Islamic date (day, month, year)
 
 ---
 
-For more information, see [README.md](README.md) and [DATA_SOURCE.md](DATA_SOURCE.md).
+For more information, see:
+- [TRMNL Framework v3.2 Documentation](https://trmnl.com/framework/docs/3.2)
+- [TRMNL Framework v3.2 Enhancement Guide](https://trmnl.com/framework/docs/3.2/v3_enhancement_guide)
+- [TRMNL Framework v3.2 Upgrade Guide](https://trmnl.com/framework/docs/3.2/v3_upgrade_guide)
+- [README.md](README.md)
+- [DATA_SOURCE.md](DATA_SOURCE.md)
 

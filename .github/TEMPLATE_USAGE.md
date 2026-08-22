@@ -6,7 +6,7 @@ This repository contains a **generic `copilot-instructions.md` template** that c
 
 The `copilot-instructions.md` file is a comprehensive guide for AI assistants (like GitHub Copilot) working on TRMNL plugin projects. It provides:
 
-- ✅ Complete TRMNL Framework v2 documentation
+- ✅ Complete TRMNL Framework v3.2 documentation
 - ✅ Device specifications and responsive breakpoints
 - ✅ Common design patterns and best practices
 - ✅ Layout system guidelines (full, half, quadrant)
@@ -110,7 +110,7 @@ As your plugin evolves:
 
 **Always keep these core sections:**
 
-1. **TRMNL Framework v2** - Device specs and responsive system
+1. **TRMNL Framework v3.2** - Device specs and responsive system
 2. **Core Utilities** - Framework classes and their usage
 3. **Layout System** - Standard layout types and patterns
 4. **Design Patterns & Best Practices** - Reusable patterns
@@ -193,10 +193,11 @@ For a todo list plugin, you might:
 If you need help using this template:
 
 1. Review the existing `copilot-instructions.md` file for examples
-2. Check the [TRMNL Framework documentation](https://trmnl.com/framework)
-3. Review [TRMNL Plugin Guides](https://help.trmnl.com/en/collections/7820559-plugin-guides)
-4. Look at other TRMNL plugin repositories for inspiration
-5. Open an issue in this repository if you have questions
+2. Check the [TRMNL Framework v3.2 Documentation](https://trmnl.com/framework/docs/3.2)
+3. Check the [Framework v3.2 Enhancement Guide](https://trmnl.com/framework/docs/3.2/v3_enhancement_guide) and [Framework v3.2 Upgrade Guide](https://trmnl.com/framework/docs/3.2/v3_upgrade_guide)
+4. Review [TRMNL Plugin Guides](https://help.trmnl.com/en/collections/7820559-plugin-guides)
+5. Look at other TRMNL plugin repositories for inspiration
+6. Open an issue in this repository if you have questions
 
 ## Contributing improvements
 

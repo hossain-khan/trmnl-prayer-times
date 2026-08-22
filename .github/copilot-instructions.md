@@ -29,7 +29,7 @@ For developers working on this project:
    - `README.md` - Project overview and installation
    - [List any other relevant documentation files]
 3. **Test Templates**: Preview layouts in TRMNL Markup Editor or locally
-4. **Review Framework**: Familiarize yourself with [TRMNL Framework](https://trmnl.com/framework)
+4. **Review Framework**: Familiarize yourself with [TRMNL Framework v3.2](https://trmnl.com/framework/docs/3.2)
 
 ## Project Structure
 
@@ -78,7 +78,7 @@ your-plugin-name/
 
 **Critical Rule**: Keep templates DRY (Don't Repeat Yourself). Extract common patterns into shared templates.
 
-## TRMNL Framework v2
+## TRMNL Framework v3.2
 
 ### Device Specifications
 
@@ -97,7 +97,7 @@ your-plugin-name/
 **BYOD Devices** (18+): Kobo, Inkplate, Waveshare, M5Paper, Onyx Boox, and more  
 **Total Supported**: 27+ devices
 
-**Reference**: [Device Models API](https://trmnl.com/api/models) • [Framework Documentation](https://trmnl.com/framework)
+**Reference**: [Device Models API](https://trmnl.com/api/models) • [Framework v3.2 Documentation](https://trmnl.com/framework/docs/3.2)
 
 ### Responsive System
 
@@ -158,7 +158,7 @@ Pattern: `size:orientation:bit-depth:utility`
 #### Layout
 
 - **Flexbox**: `flex flex--row`, `flex--col`, `flex--center-y`, `flex--center-x`, `flex--between`, `inline-flex`, `self--start`, `self--center`, `self--end`, `self--stretch`
-  - Gap utilities: `gap--xsmall`, `gap--small`, `gap--medium`, `gap--large`, `gap--xlarge`
+  - Gap utilities: `gap--none`, `gap--xsmall`, `gap--small`, `gap` (or `gap--base`), `gap--medium`, `gap--large`, `gap--xlarge`, `gap--xxlarge`
   - `self--*` controls individual flex item cross-axis alignment
   
 - **Grid**: `grid grid--cols-1`, `grid--cols-2`, `grid--cols-3`, `grid--cols-4`
@@ -183,38 +183,40 @@ Pattern: `size:orientation:bit-depth:utility`
 
 #### Typography
 
-- **Title**: `title title--small`, `title--medium`, `title--large`, `title--xlarge` (for headings, names)
-- **Value**: `value value--xxsmall`, `value--xsmall`, `value--small`, `value--medium`, `value--large`, `value--xlarge`, `value--xxlarge`, `value--xxxlarge` (for numbers, symbols)
+- **Title**: `title title--small`, `title` (or `title--base`), `title--large`, `title--xlarge`, `title--xxlarge` (for headings, names)
+- **Value**: `value value--xxsmall`, `value--xsmall`, `value--small`, `value` (or `value--base`), `value--large`, `value--xlarge`, `value--xxlarge`, `value--xxxlarge`, `value--mega`, `value--giga`, `value--tera`, `value--peta` (for numbers, symbols)
   - **Tabular Numbers**: Add `value--tnums` for aligned numeric display
   - `<span class="value value--large value--tnums">1,234.56</span>`
-- **Label**: `label label--small`, `label--outline`, `label--underline`, `label--inverted` (for categories, badges)
+- **Label**: `label label--small`, `label` (base), `label--large`, `label--xlarge`, `label--xxlarge`, `label--outline`, `label--underline`, `label--gray`, `label--filled`, `label--inverted` (for categories, badges)
 - **Description**: `description` (for body text)
 
 **Best Practice**: Scale typography with breakpoints:
 ```liquid
 <span class="value value--small md:value--large lg:value--xlarge">42</span>
-<span class="title title--small md:title--medium lg:title--large">Heading</span>
+<span class="title title--small md:title lg:title--large">Heading</span>
 ```
 
 #### Visual
 
 - **Background**: Full grayscale support from `bg--black` to `bg--white`
-  - `bg--gray-10`, `bg--gray-15`, `bg--gray-20`...`bg--gray-75` (16 total shades)
+  - `bg--gray-10`, `bg--gray-15`, `bg--gray-20`...`bg--gray-75` (14 total step shades)
   - Perfect for bit-depth targeting: `1bit:bg--black 2bit:bg--gray-45 4bit:bg--gray-75`
   
-- **Border**: `outline`, `rounded`, `rounded--large`, `border--h-6`, `border--v-6`
-  - Modern dividers: `divider`, `divider--on-light` (auto background detection)
-  - Use `divider` instead of old `border--h-x w--full` patterns
+- **Border**: `outline`, `rounded`, `rounded--large`, `border--h-{10..75}`, `border--v-{10..75}`, `border--h-black`, `border--h-white`
+  - Shade-step rail replaces deprecated numbered border levels (`border--h-1` through `border--h-7`)
+  - Modern dividers: `divider` (horizontal), `divider--v` (vertical)
+  - Use `divider` or `divider--v` instead of manual border separators
   
 - **Alignment**: `text--center`, `text--left`, `text--right`, `content--center`, `content--left`, `content--right`
-- **Effects**: `text-stroke`, `text-stroke--large` (for text on images)
+- **Effects**: `text-stroke`, `text-stroke--large`, `image-stroke` (for contrast over shaded surfaces)
 - **Visibility**: `hidden`, `block`, `flex`, `grid`, `inline-flex`, `table`
   - Combine with responsive: `hidden md:block lg:flex`
   - Device-specific: `md:1bit:block md:2bit:flex lg:4bit:grid`
 
 #### Images
 
-- **Image Classes**: `image`, `image--contain`, `image--cover`, `image-dither`
+- **Image Classes**: `image`, `image--contain`, `image--cover`, `image-dither`, `image--adaptive`
+  - Use `image--adaptive` on monochrome vector/SVG icons so they automatically recolor across dark mode and active themes.
 
 **Best Practice**: Always use `image--contain` for responsive images:
 ```liquid
@@ -916,7 +918,10 @@ Based on [TRMNL Plugin Guides](https://help.trmnl.com/en/collections/7820559-plu
 
 **Resources**:
 
-- [TRMNL Framework](https://trmnl.com/framework) - Complete design system documentation
+- [TRMNL Framework v3.2 Documentation](https://trmnl.com/framework/docs/3.2) - Complete design system documentation
+- [Framework v3.2 Enhancement Guide](https://trmnl.com/framework/docs/3.2/v3_enhancement_guide) - Adopting themes, adaptive icons, paint API, and step rail
+- [Framework v3.2 Upgrade Guide](https://trmnl.com/framework/docs/3.2/v3_upgrade_guide) - Upgrade overview and verifying upgrades
+- [Framework v3.1 Upgrade Guide](https://trmnl.com/framework/docs/3.1/v3_upgrade_guide) - 1-bit linear dither scale shift & migration table
 - [Plugin Guides](https://help.trmnl.com/en/collections/7820559-plugin-guides) - How-to guides and best practices
 - [Device Models API](https://trmnl.com/api/models) - Device specifications
 - [Liquid Documentation](https://shopify.github.io/liquid/) - Liquid template language reference
@@ -973,14 +978,14 @@ flex flex--row flex--col flex--center-x flex--center-y flex--between inline-flex
 self--start self--center self--end self--stretch
 grid grid--cols-1 grid--cols-2 grid--cols-3 grid--cols-4
 row--start row--center row--end col--start col--center col--end col--span-1 col--span-2
-gap--xsmall gap--small gap--medium gap--large gap--xlarge
+gap--none gap--xsmall gap--small gap (gap--base) gap--medium gap--large gap--xlarge gap--xxlarge
 h--full w--full w--auto h--auto w--min-72 w--max-32
 
 <!-- Typography -->
-title title--small title--medium title--large title--xlarge
-value value--xxsmall value--xsmall value--small value--medium value--large value--xlarge value--xxlarge value--xxxlarge
+title title--small title title--large title--xlarge title--xxlarge
+value value--xxsmall value--xsmall value--small value value--large value--xlarge value--xxlarge value--xxxlarge value--mega value--giga value--tera value--peta
 value--tnums (for tabular numbers)
-label label--small label--outline label--underline label--inverted
+label label--small label label--large label--xlarge label--xxlarge label--outline label--underline label--gray label--filled label--inverted
 description
 
 <!-- Spacing -->
@@ -989,13 +994,14 @@ h--5 h--6 w--8 through w--96
 
 <!-- Visual -->
 bg--black bg--gray-10 through bg--gray-75 bg--white
-rounded rounded--large
+rounded rounded--large outline
+border--h-{10..75} border--v-{10..75} border--h-black border--h-white
 text--center text--left text--right
-text-stroke text-stroke--large
-divider divider--on-light
+text-stroke text-stroke--large image-stroke
+divider divider--v
 
 <!-- Images -->
-image image--contain image--cover image-dither
+image image--contain image--cover image-dither image--adaptive
 
 <!-- Visibility -->
 hidden block flex grid table inline-flex

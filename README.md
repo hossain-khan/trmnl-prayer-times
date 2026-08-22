@@ -50,6 +50,14 @@ Done! Prayer times update daily automatically.
 |---|---|
 | ![Half Vertical](assets/demo/preview-half-vertical.png) | ![Quadrant](assets/demo/preview-quadrant.png) |
 
+## 📚 Documentation
+- [TRMNL Framework v3.2 Documentation](https://trmnl.com/framework/docs/3.2)
+- [Framework v3.2 Enhancement Guide](https://trmnl.com/framework/docs/3.2/v3_enhancement_guide)
+- [Framework v3.2 Upgrade Guide](https://trmnl.com/framework/docs/3.2/v3_upgrade_guide)
+- [Getting Started Guide](GETTING_STARTED.md)
+- [Data Source & API Information](DATA_SOURCE.md)
+- [Contributing Guidelines](CONTRIBUTING.md)
+
 ## 📄 License
 
 MIT License - see [LICENSE](LICENSE)
