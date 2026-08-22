@@ -125,6 +125,9 @@ All changes should be tested:
 
 ## Questions?
 
+- Review [TRMNL Framework v3.2 Documentation](https://trmnl.com/framework/docs/3.2)
+- Review [TRMNL Framework v3.2 Enhancement Guide](https://trmnl.com/framework/docs/3.2/v3_enhancement_guide)
+- Review [TRMNL Framework v3.2 Upgrade Guide](https://trmnl.com/framework/docs/3.2/v3_upgrade_guide)
 - Review [GETTING_STARTED.md](GETTING_STARTED.md)
 - Check [README.md](README.md)
 - Look at [.github/copilot-instructions.md](.github/copilot-instructions.md)
