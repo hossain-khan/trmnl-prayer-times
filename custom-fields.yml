@@ -77,10 +77,13 @@
   description: "Override the default 'Prayer Times' title"
   optional: true
 
-# Highlight Active Prayer: Highlight current/upcoming prayer time (optional)
-- keyname: highlight_active_prayer
-  field_type: boolean
-  name: Highlight Active Prayer
-  default: true
-  description: "Highlight the active prayer (from 30 min before it starts until 30 min before it ends)"
-  optional: true
+# Highlight Prayer: Highlight current active prayer or next upcoming prayer (optional)
+- keyname: highlight_prayer_mode
+  field_type: select
+  name: Highlight Prayer
+  default: "current"
+  description: "Highlight the active prayer window or the next upcoming prayer"
+  options:
+    - "Current Prayer (Active Waqt)": "current"
+    - "Next Upcoming Prayer": "next"
+    - "Disabled": "off"
