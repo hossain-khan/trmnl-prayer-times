@@ -21,42 +21,67 @@
   <img class="image image-dither w--[20cqw] h--[20cqh] md:w--[18cqw] md:h--[18cqh] lg:w--[12cqw] lg:h--[12cqh]" src="{{ icon_corner }}" alt="Corner Bottom-Right" style="position: absolute; bottom: 0; right: 0; transform: rotate(180deg) scaleX(-1); object-fit: contain; object-position: bottom right;">
 
   {% if prayer_data and timings.Fajr %}
-    {% comment %} Calculate Active / Highlighted Prayer (30m before start to 30m before end) {% endcomment %}
-    {% assign highlight_active = trmnl.plugin_settings.custom_fields_values.highlight_active_prayer %}
-    {% if highlight_active == nil or highlight_active == "true" or highlight_active == true %}
+    {% comment %} Calculate Active / Highlighted Prayer {% endcomment %}
+    {% assign highlight_mode = trmnl.plugin_settings.custom_fields_values.highlight_prayer_mode %}
+    {% assign old_highlight = trmnl.plugin_settings.custom_fields_values.highlight_active_prayer %}
+    {% if highlight_mode == nil %}
+      {% if old_highlight == false or old_highlight == "false" %}
+        {% assign highlight_mode = "off" %}
+      {% else %}
+        {% assign highlight_mode = "current" %}
+      {% endif %}
+    {% endif %}
+
+    {% assign active_prayer = nil %}
+    {% if highlight_mode != "off" and highlight_mode != false and highlight_mode != "false" %}
       {% assign current_time = "now" | date: "%s" | plus: trmnl.user.utc_offset | date: "%H:%M" %}
       {% assign time_parts = current_time | split: ":" %}
       {% assign current_mins = time_parts[0] | times: 60 | plus: time_parts[1] %}
 
       {% assign fajr_parts = timings.Fajr | split: ":" %}
-      {% assign fajr_start = fajr_parts[0] | times: 60 | plus: fajr_parts[1] | minus: 30 %}
+      {% assign fajr_mins = fajr_parts[0] | times: 60 | plus: fajr_parts[1] %}
 
       {% assign sunrise_parts = timings.Sunrise | split: ":" %}
-      {% assign sunrise_start = sunrise_parts[0] | times: 60 | plus: sunrise_parts[1] | minus: 30 %}
+      {% assign sunrise_mins = sunrise_parts[0] | times: 60 | plus: sunrise_parts[1] %}
 
       {% assign dhuhr_parts = timings.Dhuhr | split: ":" %}
-      {% assign dhuhr_start = dhuhr_parts[0] | times: 60 | plus: dhuhr_parts[1] | minus: 30 %}
+      {% assign dhuhr_mins = dhuhr_parts[0] | times: 60 | plus: dhuhr_parts[1] %}
 
       {% assign asr_parts = timings.Asr | split: ":" %}
-      {% assign asr_start = asr_parts[0] | times: 60 | plus: asr_parts[1] | minus: 30 %}
+      {% assign asr_mins = asr_parts[0] | times: 60 | plus: asr_parts[1] %}
 
       {% assign maghrib_parts = timings.Maghrib | split: ":" %}
-      {% assign maghrib_start = maghrib_parts[0] | times: 60 | plus: maghrib_parts[1] | minus: 30 %}
+      {% assign maghrib_mins = maghrib_parts[0] | times: 60 | plus: maghrib_parts[1] %}
 
       {% assign isha_parts = timings.Isha | split: ":" %}
-      {% assign isha_start = isha_parts[0] | times: 60 | plus: isha_parts[1] | minus: 30 %}
+      {% assign isha_mins = isha_parts[0] | times: 60 | plus: isha_parts[1] %}
 
-      {% assign active_prayer = nil %}
-      {% if current_mins >= fajr_start and current_mins < sunrise_start %}
-        {% assign active_prayer = "Fajr" %}
-      {% elsif current_mins >= dhuhr_start and current_mins < asr_start %}
-        {% assign active_prayer = "Dhuhr" %}
-      {% elsif current_mins >= asr_start and current_mins < maghrib_start %}
-        {% assign active_prayer = "Asr" %}
-      {% elsif current_mins >= maghrib_start and current_mins < isha_start %}
-        {% assign active_prayer = "Maghrib" %}
-      {% elsif current_mins >= isha_start or current_mins < fajr_start %}
-        {% assign active_prayer = "Isha" %}
+      {% if highlight_mode == "next" %}
+        {% if current_mins < fajr_mins %}
+          {% assign active_prayer = "Fajr" %}
+        {% elsif current_mins < dhuhr_mins %}
+          {% assign active_prayer = "Dhuhr" %}
+        {% elsif current_mins < asr_mins %}
+          {% assign active_prayer = "Asr" %}
+        {% elsif current_mins < maghrib_mins %}
+          {% assign active_prayer = "Maghrib" %}
+        {% elsif current_mins < isha_mins %}
+          {% assign active_prayer = "Isha" %}
+        {% else %}
+          {% assign active_prayer = "Fajr" %}
+        {% endif %}
+      {% else %}
+        {% if current_mins >= fajr_mins and current_mins < sunrise_mins %}
+          {% assign active_prayer = "Fajr" %}
+        {% elsif current_mins >= dhuhr_mins and current_mins < asr_mins %}
+          {% assign active_prayer = "Dhuhr" %}
+        {% elsif current_mins >= asr_mins and current_mins < maghrib_mins %}
+          {% assign active_prayer = "Asr" %}
+        {% elsif current_mins >= maghrib_mins and current_mins < isha_mins %}
+          {% assign active_prayer = "Maghrib" %}
+        {% elsif current_mins >= isha_mins or current_mins < fajr_mins %}
+          {% assign active_prayer = "Isha" %}
+        {% endif %}
       {% endif %}
     {% endif %}
 

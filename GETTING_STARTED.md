@@ -17,10 +17,10 @@ Once installed, open the plugin settings:
    - Include city and country for best results
 2. **Calculation Method** *(required)*: Choose the method used by your local mosque
    - Default: **Muslim World League (MWL)** – widely used globally
-   - See the [Aladhan calculation methods](https://aladhan.com/calculation-methods) for the full list
 3. **Time Format**: Choose `24-hour` (default) or `12-hour` format
-4. **Show Islamic Calendar Date** *(optional)*: Display the Hijri date alongside prayer times
-5. **Custom Plugin Title** *(optional)*: Override the default "Prayer Times" title
+4. **Highlight Prayer** *(optional)*: Choose `Current Prayer (Active Waqt)` (default), `Next Upcoming Prayer`, or `Disabled`
+5. **Show Islamic Calendar Date** *(optional)*: Display the Hijri date alongside prayer times
+6. **Custom Plugin Title** *(optional)*: Override the default "Prayer Times" title
 
 ## Step 3: Pick a Layout
 
