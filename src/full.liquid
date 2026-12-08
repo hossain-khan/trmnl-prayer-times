@@ -1,70 +1,93 @@
 {% comment %}
   ============================================================================
-  FULL.LIQUID - Full-screen Layout Template (800x480 OG / 1040x780 X)
+  FULL.LIQUID - Concept 2: Split Hero + Vertical Schedule (800x480 OG / 1040x780 X)
   ============================================================================
   Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
+  Stacks cleanly into Hero-over-Schedule on OG & TRMNL X portrait.
   ============================================================================
 {% endcomment %}
 
-<div class="layout layout--col gap--small lg:gap--medium" style="position: relative;">
-  {% comment %}
-    Corner Images - Square px sizing so corners stay flush in landscape & portrait.
-    Inline `position: absolute` / `transform` is used intentionally because Framework 3.4
-    has no native absolute-positioning or rotate/flip utilities (`limited_inline_styles` ignored in .trmnlp.yml).
-  {% endcomment %}
-  <img class="image image--adaptive w--[72px] h--[72px] portrait:w--[64px] portrait:h--[64px] lg:w--[108px] lg:h--[108px]" src="{{ icon_corner_full }}" alt="Corner Top-Left" style="position: absolute; top: 0; left: 0; transform: scaleX(-1);">
-  <img class="image image--adaptive w--[72px] h--[72px] portrait:w--[64px] portrait:h--[64px] lg:w--[108px] lg:h--[108px]" src="{{ icon_corner_full }}" alt="Corner Top-Right" style="position: absolute; top: 0; right: 0;">
-  <img class="image image--adaptive w--[72px] h--[72px] portrait:w--[64px] portrait:h--[64px] lg:w--[108px] lg:h--[108px]" src="{{ icon_corner_full }}" alt="Corner Bottom-Left" style="position: absolute; bottom: 0; left: 0; transform: rotate(180deg);">
-  <img class="image image--adaptive w--[72px] h--[72px] portrait:w--[64px] portrait:h--[64px] lg:w--[108px] lg:h--[108px]" src="{{ icon_corner_full }}" alt="Corner Bottom-Right" style="position: absolute; bottom: 0; right: 0; transform: rotate(180deg) scaleX(-1);">
-
+<div class="layout layout--col">
   {% if prayer_data and timings.Fajr %}
-    {% comment %} Date & Sunrise Header {% endcomment %}
-    <div class="flex flex--row flex--center-x flex--center-y gap--small md:gap--medium lg:gap--large w--full w--min-0 pb--1 border--h-1">
-      <img class="image image--adaptive w--[64px] h--[64px] portrait:w--[48px] portrait:h--[48px] lg:w--[100px] lg:h--[100px]" src="{{ icon_praying }}" alt="Praying" style="object-fit: contain;">
-      <div class="flex flex--col gap--xsmall text--center">
-        <span class="label label--small lg:label--base">{{ gregorian.weekday.en }}</span>
-        <span class="value value--base lg:value--xlarge value--tnums">{{ gregorian.day }}</span>
-        <span class="title title--small lg:title--base">{{ gregorian.month.en }}</span>
+    <div class="grid grid--cols-2 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--medium lg:gap--large w--full h--full w--min-0">
+      {% comment %} Left Column: Dates, Next-Prayer Hero, Progress Bar & Night/Sun Metadata {% endcomment %}
+      <div class="flex flex--col flex--between gap--small lg:gap--medium w--full w--min-0 text--left">
+        <div class="flex flex--row flex--between flex--center-y gap--small w--full w--min-0 border--h-1 pb--1">
+          <div class="flex flex--col w--min-0">
+            <span class="label label--small lg:label--base">{{ gregorian.weekday.en }}</span>
+            <span class="title title--small md:title--base lg:title--large">{{ gregorian.day }} {{ gregorian.month.en }}</span>
+          </div>
+          <div class="flex flex--col text--right w--min-0">
+            {% if show_hijri and hijri and hijri.day %}
+              <span class="label label--small lg:label--base">{{ hijri.day }} {{ hijri.month.en }}</span>
+            {% endif %}
+            {% if address_value and address_value != "" %}
+              <span class="label label--small 1bit:text--black">{{ address_value }}</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="flex flex--col flex--center-y gap--xsmall lg:gap--small w--full w--max-full w--min-0">
+          <div>
+            {% if active_prayer %}
+              <span class="label label--small label--inverted">NOW: {{ active_prayer | upcase }}</span>
+            {% else %}
+              <span class="label label--small label--inverted">NEXT PRAYER</span>
+            {% endif %}
+          </div>
+          <span class="title title--large md:title--xlarge lg:title--xxlarge w--full" data-clamp="1">{{ next_prayer }}</span>
+          <span class="value value--large md:value--xlarge lg:value--xxlarge value--tnums w--full w--max-full w--min-0" data-fit-value="true">
+            {% if time_format == '12h' %}{% render "format_time_12h", time: next_prayer_time %}{% else %}{{ next_prayer_time }}{% endif %}
+          </span>
+          {% render "window_progress_bar", progress: window_progress %}
+          <div class="flex flex--row flex--between w--full w--min-0">
+            <span class="label label--small 1bit:text--black">{{ window_progress }}% elapsed</span>
+            <span class="label label--small 1bit:text--black">{{ time_left_label }}</span>
+          </div>
+        </div>
+
+        <div class="flex flex--row flex--between gap--small w--full w--min-0 border--h-1 pt--1">
+          {% if imsak %}
+          <div class="flex flex--col w--min-0">
+            <span class="label label--small 1bit:text--black">Imsak</span>
+            <span class="value value--xsmall lg:value--small value--tnums">{% if time_format == '12h' %}{% render "format_time_12h", time: imsak %}{% else %}{{ imsak }}{% endif %}</span>
+          </div>
+          {% endif %}
+          <div class="flex flex--col w--min-0">
+            <span class="label label--small 1bit:text--black">Sunrise</span>
+            <span class="value value--xsmall lg:value--small value--tnums">{% if time_format == '12h' %}{% render "format_time_12h", time: sunrise %}{% else %}{{ sunrise }}{% endif %}</span>
+          </div>
+          {% if midnight %}
+          <div class="flex flex--col text--right w--min-0">
+            <span class="label label--small 1bit:text--black">Midnight</span>
+            <span class="value value--xsmall lg:value--small value--tnums">{% if time_format == '12h' %}{% render "format_time_12h", time: midnight %}{% else %}{{ midnight }}{% endif %}</span>
+          </div>
+          {% endif %}
+        </div>
       </div>
 
-      {% if show_hijri and hijri and hijri.day %}
-      <div class="divider--v h--8 lg:h--10"></div>
-      <div class="flex flex--col gap--xsmall text--center">
-        <span class="label label--small lg:label--base">Hijri</span>
-        <span class="value value--base lg:value--xlarge value--tnums">{{ hijri.day }}</span>
-        <span class="title title--small lg:title--base" data-clamp="1">{{ hijri.month.en }}</span>
+      {% comment %} Right Column: 6-Row Timetable (Fajr, Sunrise, Dhuhr/Jumu'ah, Asr, Maghrib, Isha) {% endcomment %}
+      <div class="flex flex--col flex--center gap--xsmall lg:gap--small w--full w--min-0">
+        {% assign is_fajr = false %}{% if active_prayer == 'Fajr' %}{% assign is_fajr = true %}{% endif %}
+        {% render "schedule_row", row_label: "Fajr فجر", time: timings.Fajr, time_format: time_format, is_active: is_fajr, compact: false %}
+
+        {% render "schedule_row", row_label: "Sunrise شروق", time: sunrise, time_format: time_format, is_active: false, compact: false %}
+
+        {% assign is_dhuhr = false %}{% if active_prayer == 'Dhuhr' %}{% assign is_dhuhr = true %}{% endif %}
+        {% render "schedule_row", row_label: dhuhr_label, time: timings.Dhuhr, time_format: time_format, is_active: is_dhuhr, compact: false %}
+
+        {% assign is_asr = false %}{% if active_prayer == 'Asr' %}{% assign is_asr = true %}{% endif %}
+        {% render "schedule_row", row_label: "Asr عصر", time: timings.Asr, time_format: time_format, is_active: is_asr, compact: false %}
+
+        {% assign is_maghrib = false %}{% if active_prayer == 'Maghrib' %}{% assign is_maghrib = true %}{% endif %}
+        {% render "schedule_row", row_label: "Maghrib مغرب", time: timings.Maghrib, time_format: time_format, is_active: is_maghrib, compact: false %}
+
+        {% assign is_isha = false %}{% if active_prayer == 'Isha' %}{% assign is_isha = true %}{% endif %}
+        {% render "schedule_row", row_label: "Isha عشاء", time: timings.Isha, time_format: time_format, is_active: is_isha, compact: false %}
       </div>
-      {% endif %}
-
-      <div class="divider--v h--8 lg:h--10"></div>
-      <div class="flex flex--col flex--center gap--xsmall text--center">
-        <img class="image image--adaptive w--[28px] h--[28px] lg:w--[36px] lg:h--[36px]" src="{{ sunrise_icon_data_uri }}" alt="Sunrise">
-        <span class="label label--small lg:label--base">Sunrise</span>
-        <span class="value value--small lg:value--base value--tnums w--full w--max-full w--min-0" data-fit-value="true">
-          {% if time_format == '12h' %}{% render "format_time_12h", time: sunrise %}{% else %}{{ sunrise }}{% endif %}
-        </span>
-      </div>
-    </div>
-
-    {% comment %} 5 Daily Prayers - Centered 3+2 wrapping cards {% endcomment %}
-    <div class="flex flex--row flex--wrap flex--center-x gap--small lg:gap--large w--full w--min-0">
-      {% assign is_fajr = false %}{% if active_prayer == 'Fajr' %}{% assign is_fajr = true %}{% endif %}
-      {% render "prayer_card", name: "Fajr", label_text: "Fajr فجر", time: timings.Fajr, time_format: time_format, is_active: is_fajr, size_variant: "full" %}
-
-      {% assign is_dhuhr = false %}{% if active_prayer == 'Dhuhr' %}{% assign is_dhuhr = true %}{% endif %}
-      {% render "prayer_card", name: "Dhuhr", label_text: "Dhuhr ظهر", time: timings.Dhuhr, time_format: time_format, is_active: is_dhuhr, size_variant: "full" %}
-
-      {% assign is_asr = false %}{% if active_prayer == 'Asr' %}{% assign is_asr = true %}{% endif %}
-      {% render "prayer_card", name: "Asr", label_text: "Asr عصر", time: timings.Asr, time_format: time_format, is_active: is_asr, size_variant: "full" %}
-
-      {% assign is_maghrib = false %}{% if active_prayer == 'Maghrib' %}{% assign is_maghrib = true %}{% endif %}
-      {% render "prayer_card", name: "Maghrib", label_text: "Maghrib مغرب", time: timings.Maghrib, time_format: time_format, is_active: is_maghrib, size_variant: "full" %}
-
-      {% assign is_isha = false %}{% if active_prayer == 'Isha' %}{% assign is_isha = true %}{% endif %}
-      {% render "prayer_card", name: "Isha", label_text: "Isha عشاء", time: timings.Isha, time_format: time_format, is_active: is_isha, size_variant: "full" %}
     </div>
   {% else %}
-    {% render "error_state", size: "full", icon: plugin_icon_data_uri %}
+    {% render "error_state", size: "full", icon: plugin_icon_data_uri, corner_full: icon_corner_full %}
   {% endif %}
 </div>
 

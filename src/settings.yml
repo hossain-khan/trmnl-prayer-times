@@ -29,7 +29,7 @@ refresh_interval: 15
 
 # Polling URL: Aladhan timingsByAddress endpoint
 # Docs: https://aladhan.com/prayer-times-api#get-/timingsByAddress/
-polling_url: "https://api.aladhan.com/v1/timingsByAddress/now?address={{ address }}&method={{ method }}"
+polling_url: "https://api.aladhan.com/v1/timingsByAddress/now?address={{ address }}&method={{ method }}&school={{ school | default: '0' }}&adjustment={{ hijri_adjustment | default: '0' }}"
 polling_verb: get
 polling_headers: ""
 polling_body: ""
@@ -81,6 +81,29 @@ custom_fields:
       - "Union Organization Islamic de France": "12"
       - "Jabatan Kemajuan Islam Malaysia (JAKIM)": "17"
       - "Morocco": "21"
+
+  - keyname: school
+    field_type: select
+    name: Juristic School (Asr)
+    default: "0"
+    description: "Calculation method for Asr prayer time"
+    options:
+      - "Standard (Shafi, Maliki, Hanbali)": "0"
+      - "Hanafi": "1"
+    optional: true
+
+  - keyname: hijri_adjustment
+    field_type: select
+    name: Hijri Date Adjustment
+    default: "0"
+    description: "Adjust Islamic calendar date for local moon sighting"
+    options:
+      - "-2 days": "-2"
+      - "-1 day": "-1"
+      - "0 (Default)": "0"
+      - "+1 day": "1"
+      - "+2 days": "2"
+    optional: true
 
   - keyname: time_format
     field_type: select
