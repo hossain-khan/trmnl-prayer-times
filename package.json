@@ -23,17 +23,26 @@
     "url": "https://github.com/hossain-khan/trmnl-prayer-times/issues"
   },
   "scripts": {
-    "validate": "echo 'No build step required for plugin templates'"
+    "serve": "./bin/trmnlp serve",
+    "build": "./bin/trmnlp build --png",
+    "lint": "./bin/trmnlp lint",
+    "test": "./bin/trmnlp test --report report",
+    "layout:report": "node scripts/generate-layout-tests-md.js",
+    "validate": "./bin/trmnlp lint && ./bin/trmnlp test",
+    "push": "./bin/trmnlp push"
   },
   "engines": {
-    "node": ">=14.0.0"
+    "node": ">=18.0.0"
   },
   "devDependencies": {},
   "files": [
-    "templates/",
+    "src/",
     "assets/",
-    "settings.yml",
+    "bin/",
+    "tests/",
+    ".trmnlp.yml",
     "custom-fields.yml",
+    "AGENTS.md",
     "README.md",
     "LICENSE"
   ]

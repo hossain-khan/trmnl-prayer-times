@@ -1,0 +1,115 @@
+# ============================================================================
+# TRMNL Plugin Configuration (src/settings.yml)
+# ============================================================================
+# Changes to this file will be overwritten by `trmnlp pull`.
+#
+# Official References:
+# - Private Plugins:        https://help.trmnl.com/en/articles/9510536-private-plugins
+# - Plugin Strategies:      https://help.trmnl.com/en/articles/17434705-plugin-strategies
+# - Custom Form Builder:    https://help.trmnl.com/en/articles/10513740-custom-plugin-form-builder
+# - Local Dev CLI (trmnlp): https://github.com/usetrmnl/trmnlp
+# ============================================================================
+---
+# Plugin Name (<= 50 chars, starts with a capital letter; checked by `trmnlp lint`)
+name: Islamic Prayer Times
+
+# One-line summary (<= 35 chars; checked by `trmnlp lint`, shown by `trmnlp list`)
+description: Islamic prayer times via Aladhan
+
+# TRMNL Design System version ("latest" tracks newest release, or pin e.g. "3.4.7")
+# Docs: https://trmnl.com/framework/docs/3.4
+framework_version: latest
+
+# Data Strategy: Polling daily prayer times from Aladhan API
+strategy: polling
+
+# Refresh Interval / Fastest Refresh Rate (in minutes)
+refresh_interval: 1440
+
+# Polling URL: Aladhan timingsByAddress endpoint
+# Docs: https://aladhan.com/prayer-times-api#get-/timingsByAddress/
+polling_url: "https://api.aladhan.com/v1/timingsByAddress/now?address={{ address }}&method={{ method }}"
+polling_verb: get
+polling_headers: ""
+polling_body: ""
+
+# Display Options (quotes around 'no' / 'yes' are required in YAML)
+no_screen_padding: 'no'
+dark_mode: 'no'
+
+# Custom Plugin Form Fields
+# Accessed in templates via: {{ trmnl.plugin_settings.custom_fields_values.keyname }}
+custom_fields:
+  - keyname: author_bio
+    field_type: author_bio
+    name: About This Plugin
+    description: >-
+      Display accurate Islamic salah prayer times for your location with Hijri calendar,
+      12/24-hour format options, and responsive layouts for all TRMNL devices.
+      Works best with a daily or hourly refresh interval.
+    category: life,personal
+    email_address: trmnl@hossain.dev
+    github_url: https://github.com/hossain-khan/trmnl-prayer-times
+
+  - keyname: address
+    field_type: string
+    name: Location
+    placeholder: "Toronto, Ontario, CA"
+    description: "Your city, address, or neighborhood"
+    help_text: >-
+      Include city and country for best results.
+      Examples: 'Trafalgar Square, London, UK', 'Paris, France', 'New York, USA'
+    required: true
+
+  - keyname: method
+    field_type: select
+    name: Calculation Method
+    default: "3"
+    description: "Method used to calculate prayer times"
+    help_text: "Muslim World League (MWL) is widely used globally"
+    options:
+      - "Muslim World League (MWL) - Recommended": "3"
+      - "Islamic Society of North America (ISNA)": "2"
+      - "University of Islamic Sciences, Karachi": "1"
+      - "Umm Al-Qura University, Makkah": "4"
+      - "Egyptian General Authority of Survey": "5"
+      - "Gulf Region": "8"
+      - "Kuwait": "9"
+      - "Qatar": "10"
+      - "Majlis Ugama Islam Singapura, Singapore": "11"
+      - "Union Organization Islamic de France": "12"
+      - "Jabatan Kemajuan Islam Malaysia (JAKIM)": "17"
+      - "Morocco": "21"
+
+  - keyname: time_format
+    field_type: select
+    name: Time Format
+    default: "24h"
+    description: "How to display prayer times"
+    options:
+      - "24-hour (e.g., 14:30)": "24h"
+      - "12-hour (e.g., 2:30 PM)": "12h"
+
+  - keyname: show_hijri_date
+    field_type: boolean
+    name: Show Islamic Calendar Date
+    default: false
+    description: "Display the Islamic calendar date along with prayer times"
+    optional: true
+
+  - keyname: custom_title
+    field_type: string
+    name: Custom Plugin Title
+    placeholder: "Prayer Times"
+    description: "Override the default 'Prayer Times' title"
+    optional: true
+
+  - keyname: highlight_prayer_mode
+    field_type: select
+    name: Highlight Prayer
+    default: "current"
+    description: "Highlight the active prayer window or the next upcoming prayer"
+    options:
+      - "Current Prayer (Active Waqt)": "current"
+      - "Next Upcoming Prayer": "next"
+      - "Disabled": "off"
