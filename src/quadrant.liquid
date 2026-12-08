@@ -8,7 +8,7 @@
 
 <div class="layout layout--col flex--center gap--xsmall">
   {% if prayer_data and timings.Fajr %}
-    <div class="grid grid--cols-3 portrait:grid--cols-2 md:portrait:grid--cols-2 lg:portrait:grid--cols-2 gap--xsmall lg:gap--small w--full w--min-0">
+    <div class="flex flex--row flex--wrap flex--center-x gap--xsmall lg:gap--small w--full w--min-0">
       {% assign is_fajr = false %}{% if active_prayer == 'Fajr' %}{% assign is_fajr = true %}{% endif %}
       {% render "prayer_card", name: "Fajr", time: timings.Fajr, time_format: time_format, is_active: is_fajr, size_variant: "compact" %}
 

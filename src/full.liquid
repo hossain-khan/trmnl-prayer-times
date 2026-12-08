@@ -6,13 +6,13 @@
   ============================================================================
 {% endcomment %}
 
-<div class="layout layout--col gap--medium">
+<div class="layout layout--col gap--small lg:gap--medium">
   {% if prayer_data and timings.Fajr %}
     {% comment %} Date & Sunrise Header {% endcomment %}
-    <div class="flex flex--row flex--center-x flex--center-y gap--medium lg:gap--large w--full w--min-0 pb--2 border--h-1">
+    <div class="flex flex--row flex--center-x flex--center-y gap--medium lg:gap--large w--full w--min-0 pb--1 border--h-1">
       <div class="flex flex--col gap--xsmall text--center">
         <span class="label label--small lg:label--base">{{ gregorian.weekday.en }}</span>
-        <span class="value value--large lg:value--xlarge value--tnums">{{ gregorian.day }}</span>
+        <span class="value value--base lg:value--xlarge value--tnums">{{ gregorian.day }}</span>
         <span class="title title--small lg:title--base">{{ gregorian.month.en }}</span>
       </div>
 
@@ -20,7 +20,7 @@
       <div class="divider--v h--8 lg:h--10"></div>
       <div class="flex flex--col gap--xsmall text--center">
         <span class="label label--small lg:label--base">Hijri</span>
-        <span class="value value--large lg:value--xlarge value--tnums">{{ hijri.day }}</span>
+        <span class="value value--base lg:value--xlarge value--tnums">{{ hijri.day }}</span>
         <span class="title title--small lg:title--base" data-clamp="1">{{ hijri.month.en }}</span>
       </div>
       {% endif %}
@@ -35,8 +35,8 @@
       </div>
     </div>
 
-    {% comment %} 5 Daily Prayers Grid (stacks to 2 cols on TRMNL X portrait) {% endcomment %}
-    <div class="grid grid--cols-5 portrait:grid--cols-2 md:portrait:grid--cols-2 lg:portrait:grid--cols-2 gap--small lg:gap--medium w--full w--min-0">
+    {% comment %} 5 Daily Prayers - Centered 3+2 wrapping cards {% endcomment %}
+    <div class="flex flex--row flex--wrap flex--center-x gap--small lg:gap--large w--full w--min-0">
       {% assign is_fajr = false %}{% if active_prayer == 'Fajr' %}{% assign is_fajr = true %}{% endif %}
       {% render "prayer_card", name: "Fajr", label_text: "Fajr فجر", time: timings.Fajr, time_format: time_format, is_active: is_fajr, size_variant: "full" %}
 

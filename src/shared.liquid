@@ -138,19 +138,19 @@
 {%- elsif hour == 0 -%}
   {%- assign hour = 12 -%}
 {%- endif -%}
-{{- hour }}:{{ minute }} {{ period -}}
+{{- hour }}:{{ minute }} <span class="label label--small">{{ period }}</span>
 {% endtemplate %}
 
 {% comment %}
-  PRAYER CARD - Single prayer card with active state highlight
+  PRAYER CARD - Single prayer card matching original pill-label + bold time style
   Parameters: name, label_text, time, time_format, is_active, size_variant
 {% endcomment %}
 {% template prayer_card %}
 {% assign is_12h = false %}
 {% if time_format == '12h' %}{% assign is_12h = true %}{% endif %}
-<div class="{% if is_active %}bg--black text--white rounded{% else %}outline{% endif %} flex flex--col flex--center gap--xsmall p--1 lg:p--2 w--full w--max-full w--min-0 text--center">
-  <span class="label label--small lg:label--base {% if is_active %}text--white{% else %}label--inverted{% endif %} w--full" data-clamp="1">{{ label_text | default: name }}</span>
-  <span class="value {% if size_variant == 'compact' %}{% if is_12h %}value--xsmall lg:value--small{% else %}value--small lg:value--base{% endif %}{% elsif size_variant == 'full' and is_12h == false %}value--small md:value--base lg:value--large{% else %}value--xsmall md:value--small lg:value--base{% endif %} value--tnums {% if is_active %}text--white{% endif %} w--full w--max-full w--min-0" data-fit-value="true">
+<div class="{% if is_active %}bg--black text--white rounded{% else %}outline{% endif %} flex flex--col flex--center gap--xsmall {% if size_variant == 'full' %}lg:gap--small p--1 lg:p--2 w--min-[110px] lg:w--min-[128px]{% elsif size_variant == 'compact' %}p--1 w--min-[70px] lg:w--min-[90px]{% else %}p--1 lg:p--2 w--min-[100px] lg:w--min-[128px]{% endif %} text--center">
+  <span class="label {% if size_variant == 'full' %}lg:label--large{% elsif size_variant == 'compact' %}label--small lg:label--base{% else %}lg:label--base{% endif %} {% if is_active %}text--white{% else %}label--inverted{% endif %} mt--1">{{ label_text | default: name }}</span>
+  <span class="value {% if size_variant == 'compact' %}{% if is_12h %}value--xsmall lg:value--small{% else %}value--small lg:value--base{% endif %}{% elsif size_variant == 'full' %}{% if is_12h %}value--small lg:value--large{% else %}value--base lg:value--xlarge{% endif %}{% else %}{% if is_12h %}value--xsmall md:value--small lg:value--base{% else %}value--base lg:value--large{% endif %}{% endif %} value--tnums {% if is_active %}text--white{% endif %} px--1" data-fit-value="true">
     {% if is_12h %}{% render "format_time_12h", time: time %}{% else %}{{ time }}{% endif %}
   </span>
 </div>
