@@ -43,27 +43,30 @@ Prayer times update daily (every 24 hours) automatically from [Aladhan API](http
 
 ```
 trmnl-prayer-times/
-├── templates/
-│   ├── full.liquid              ← Full-screen layout with date and prayers
-│   ├── half_horizontal.liquid  ← Half-size horizontal layout
-│   ├── half_vertical.liquid    ← Half-size vertical layout
-│   ├── quadrant.liquid         ← Compact corner layout
-│   ├── shared.liquid           ← Reusable components (prayer_row, title_bar, etc.)
-│   └── shared-icons.liquid     ← Base64-encoded icon assets
+├── .trmnlp.yml                   ← Local preview & mock variables
+├── bin/trmnlp                    ← Official TRMNL CLI wrapper
+├── src/
+│   ├── settings.yml              ← Plugin config, polling URL & custom_fields
+│   ├── full.liquid               ← Full-screen layout with date and prayers
+│   ├── half_horizontal.liquid    ← Half-size horizontal layout
+│   ├── half_vertical.liquid      ← Half-size vertical layout
+│   ├── quadrant.liquid           ← Compact corner layout
+│   └── shared.liquid             ← Reusable components & inline SVG icons
+├── tests/
+│   ├── plugin_spec.rb            ← RSpec headless browser tests
+│   └── LAYOUT_TESTS.md           ← Generated visual test gallery
 ├── assets/
-│   ├── demo/                   ← Preview screenshots
-│   └── sample-response/        ← Sample Aladhan API response JSON
-├── custom-fields.yml           ← User-facing form fields
-├── settings.yml                ← Plugin configuration (polling URL, refresh rate)
-└── README.md                   ← Full documentation
+│   ├── demo/                     ← Preview screenshots
+│   └── sample-response/          ← Sample Aladhan API response JSON
+└── README.md                     ← Full documentation
 ```
 
 ### Testing Templates
 
-1. Go to [TRMNL Markup Editor](https://editor.trmnl.com)
-2. Copy a template (e.g., `full.liquid`) into the editor
-3. Use the sample data from `assets/sample-response/toronto.json` as test JSON
-4. Preview on different device sizes (sm, md, lg)
+1. Run static lint checks: `npm run lint` (`./bin/trmnlp lint`)
+2. Run headless browser tests: `npm run test` (`./bin/trmnlp test --report report`)
+3. Start live preview server: `npm run serve` (`./bin/trmnlp serve`)
+4. Generate PNG previews: `npm run build` (`./bin/trmnlp build --png`)
 
 ### Sample API Response
 
@@ -104,9 +107,7 @@ data.date.hijri         ← Hijri/Islamic date (day, month, year)
 ---
 
 For more information, see:
-- [TRMNL Framework v3.2 Documentation](https://trmnl.com/framework/docs/3.2)
-- [TRMNL Framework v3.2 Enhancement Guide](https://trmnl.com/framework/docs/3.2/v3_enhancement_guide)
-- [TRMNL Framework v3.2 Upgrade Guide](https://trmnl.com/framework/docs/3.2/v3_upgrade_guide)
+- [TRMNL Framework 3.4 Documentation](https://trmnl.com/framework/docs/3.4)
 - [README.md](README.md)
 - [DATA_SOURCE.md](DATA_SOURCE.md)
 

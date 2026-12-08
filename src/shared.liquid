@@ -1,0 +1,197 @@
+{% comment %}
+  ============================================================================
+  SHARED.LIQUID - Prayer Times Plugin Components & Shared Variables
+  ============================================================================
+  Framework Version: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
+  Runs BEFORE any view template (full, half_horizontal, half_vertical, quadrant).
+  ============================================================================
+{% endcomment %}
+
+{% assign prayer_data = data %}
+{% assign timings = prayer_data.timings %}
+{% assign gregorian = prayer_data.date.gregorian %}
+{% assign hijri = prayer_data.date.hijri %}
+{% assign sunrise = timings.Sunrise %}
+
+{% assign custom_title = trmnl.plugin_settings.custom_fields_values.custom_title %}
+{% assign resolved_title = custom_title | default: trmnl.plugin_settings.instance_name | default: "Prayer Times" %}
+{% assign time_format = trmnl.plugin_settings.custom_fields_values.time_format | default: "24h" %}
+
+{% assign raw_show_hijri = trmnl.plugin_settings.custom_fields_values.show_hijri_date %}
+{% if raw_show_hijri == true or raw_show_hijri == "true" %}
+  {% assign show_hijri = true %}
+{% else %}
+  {% assign show_hijri = false %}
+{% endif %}
+
+{% assign resolved_instance = nil %}
+{% if show_hijri and hijri and hijri.day and hijri.month.en %}
+  {% assign resolved_instance = hijri.day | append: " " | append: hijri.month.en %}
+{% endif %}
+
+{% comment %}
+  Calculate Active / Highlighted Prayer
+{% endcomment %}
+{% assign highlight_mode = trmnl.plugin_settings.custom_fields_values.highlight_prayer_mode %}
+{% assign old_highlight = trmnl.plugin_settings.custom_fields_values.highlight_active_prayer %}
+{% if highlight_mode == nil %}
+  {% if old_highlight == false or old_highlight == "false" %}
+    {% assign highlight_mode = "off" %}
+  {% else %}
+    {% assign highlight_mode = "current" %}
+  {% endif %}
+{% endif %}
+
+{% assign active_prayer = nil %}
+{% if prayer_data and timings.Fajr and highlight_mode != "off" and highlight_mode != false and highlight_mode != "false" %}
+  {% assign utc_offset = trmnl.user.utc_offset | default: 0 %}
+  {% assign current_time = "now" | date: "%s" | plus: utc_offset | date: "%H:%M" %}
+  {% assign time_parts = current_time | split: ":" %}
+  {% assign current_mins = time_parts[0] | times: 60 | plus: time_parts[1] %}
+
+  {% assign fajr_parts = timings.Fajr | split: ":" %}
+  {% assign fajr_mins = fajr_parts[0] | times: 60 | plus: fajr_parts[1] %}
+
+  {% assign sunrise_parts = timings.Sunrise | split: ":" %}
+  {% assign sunrise_mins = sunrise_parts[0] | times: 60 | plus: sunrise_parts[1] %}
+
+  {% assign dhuhr_parts = timings.Dhuhr | split: ":" %}
+  {% assign dhuhr_mins = dhuhr_parts[0] | times: 60 | plus: dhuhr_parts[1] %}
+
+  {% assign asr_parts = timings.Asr | split: ":" %}
+  {% assign asr_mins = asr_parts[0] | times: 60 | plus: asr_parts[1] %}
+
+  {% assign maghrib_parts = timings.Maghrib | split: ":" %}
+  {% assign maghrib_mins = maghrib_parts[0] | times: 60 | plus: maghrib_parts[1] %}
+
+  {% assign isha_parts = timings.Isha | split: ":" %}
+  {% assign isha_mins = isha_parts[0] | times: 60 | plus: isha_parts[1] %}
+
+  {% if highlight_mode == "next" %}
+    {% if current_mins < fajr_mins %}
+      {% assign active_prayer = "Fajr" %}
+    {% elsif current_mins < dhuhr_mins %}
+      {% assign active_prayer = "Dhuhr" %}
+    {% elsif current_mins < asr_mins %}
+      {% assign active_prayer = "Asr" %}
+    {% elsif current_mins < maghrib_mins %}
+      {% assign active_prayer = "Maghrib" %}
+    {% elsif current_mins < isha_mins %}
+      {% assign active_prayer = "Isha" %}
+    {% else %}
+      {% assign active_prayer = "Fajr" %}
+    {% endif %}
+  {% else %}
+    {% if current_mins >= fajr_mins and current_mins < sunrise_mins %}
+      {% assign active_prayer = "Fajr" %}
+    {% elsif current_mins >= dhuhr_mins and current_mins < asr_mins %}
+      {% assign active_prayer = "Dhuhr" %}
+    {% elsif current_mins >= asr_mins and current_mins < maghrib_mins %}
+      {% assign active_prayer = "Asr" %}
+    {% elsif current_mins >= maghrib_mins and current_mins < isha_mins %}
+      {% assign active_prayer = "Maghrib" %}
+    {% elsif current_mins >= isha_mins or current_mins < fajr_mins %}
+      {% assign active_prayer = "Isha" %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{% comment %}
+  ============================================================================
+  INLINE SVG ICONS (base64_encode + image--adaptive for dark mode & themes)
+  ============================================================================
+{% endcomment %}
+{%- capture svg_mosque -%}
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 -64 640 640" fill="currentColor">
+  <path d="m0 480c0 17.67 14.33 32 32 32h64c17.67 0 32-14.33 32-32v-320h-128zm579.16-192c17.86-17.39 28.84-37.34 28.84-58.91 0-52.86-41.79-93.79-87.92-122.9-41.94-26.47-80.63-57.77-111.96-96.22l-8.12-9.97-8.12 9.97c-31.33 38.45-70.01 69.76-111.96 96.22-46.13 29.11-87.92 70.04-87.92 122.9 0 21.57 10.98 41.52 28.84 58.91zm28.84 32h-416c-17.67 0-32 14.33-32 32v128c0 17.67 14.33 32 32 32h32v-64c0-17.67 14.33-32 32-32s32 14.33 32 32v64h64v-72c0-48 48-72 48-72s48 24 48 72v72h64v-64c0-17.67 14.33-32 32-32s32 14.33 32 32v64h32c17.67 0 32-14.33 32-32v-128c0-17.67-14.33-32-32-32zm-544-320s-64 32-64 96v32h128v-32c0-64-64-96-64-96z"/>
+</svg>
+{%- endcapture -%}
+{%- assign plugin_icon_data_uri = svg_mosque | strip | base64_encode | prepend: "data:image/svg+xml;base64," -%}
+
+{%- capture svg_sunrise -%}
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 2v4"/>
+  <path d="m4.93 10.93 1.41 1.41"/>
+  <path d="M2 18h2"/>
+  <path d="M20 18h2"/>
+  <path d="m19.07 10.93-1.41 1.41"/>
+  <path d="M22 22H2"/>
+  <path d="m8 6 4-4 4 4"/>
+  <path d="M16 18a4 4 0 0 0-8 0"/>
+</svg>
+{%- endcapture -%}
+{%- assign sunrise_icon_data_uri = svg_sunrise | strip | base64_encode | prepend: "data:image/svg+xml;base64," -%}
+
+{% comment %}
+  FORMAT TIME 12H - Convert 24-hour time to 12-hour format
+{% endcomment %}
+{% template format_time_12h %}
+{%- assign parts = time | split: ':' -%}
+{%- assign hour = parts[0] | plus: 0 -%}
+{%- assign minute = parts[1] -%}
+{%- assign period = 'AM' -%}
+{%- if hour >= 12 -%}
+  {%- assign period = 'PM' -%}
+  {%- if hour > 12 -%}
+    {%- assign hour = hour | minus: 12 -%}
+  {%- endif -%}
+{%- elsif hour == 0 -%}
+  {%- assign hour = 12 -%}
+{%- endif -%}
+{{- hour }}:{{ minute }} <span class="label label--small">{{ period }}</span>
+{% endtemplate %}
+
+{% comment %}
+  PRAYER CARD - Single prayer card matching original pill-label + bold time style
+  Parameters: name, label_text, time, time_format, is_active, size_variant
+{% endcomment %}
+{% template prayer_card %}
+{% assign is_12h = false %}
+{% if time_format == '12h' %}{% assign is_12h = true %}{% endif %}
+<div class="{% if is_active %}bg--black text--white rounded{% else %}outline{% endif %} flex flex--col flex--center gap--xsmall {% if size_variant == 'full' %}lg:gap--small p--1 lg:p--2 w--min-[110px] lg:w--min-[128px]{% elsif size_variant == 'compact' %}p--1 w--min-[70px] lg:w--min-[90px]{% else %}p--1 lg:p--2 w--min-[100px] lg:w--min-[128px]{% endif %} text--center">
+  <span class="label {% if size_variant == 'full' %}lg:label--large{% elsif size_variant == 'compact' %}label--small lg:label--base{% else %}lg:label--base{% endif %} {% if is_active %}text--white{% else %}label--inverted{% endif %} mt--1">{{ label_text | default: name }}</span>
+  <span class="value {% if size_variant == 'compact' %}{% if is_12h %}value--xsmall lg:value--small{% else %}value--small lg:value--base{% endif %}{% elsif size_variant == 'full' %}{% if is_12h %}value--small lg:value--large{% else %}value--base lg:value--xlarge{% endif %}{% else %}{% if is_12h %}value--xsmall md:value--small lg:value--base{% else %}value--base lg:value--large{% endif %}{% endif %} value--tnums {% if is_active %}text--white{% endif %} px--1" data-fit-value="true">
+    {% if is_12h %}{% render "format_time_12h", time: time %}{% else %}{{ time }}{% endif %}
+  </span>
+</div>
+{% endtemplate %}
+
+{% comment %}
+  ERROR STATE - Plugin unconfigured or missing API data (ePaper safe, no emojis)
+{% endcomment %}
+{% template error_state %}
+{% if size == 'full' %}
+<div class="flex flex--col flex--center-x flex--center-y gap--medium h--full text--center px--4">
+  <img class="image image--adaptive w--[48px] h--[48px] lg:w--[64px] lg:h--[64px]" src="{{ icon }}" alt="Prayer Times">
+  <div class="title title--base md:title--large lg:title--xlarge">Add Location</div>
+  <div class="description md:description--large" data-clamp="3">
+    Enter your location (e.g., "London, UK") in plugin settings to see prayer times.
+  </div>
+</div>
+{% elsif size == 'half' %}
+<div class="flex flex--col flex--center-x flex--center-y gap--small h--full text--center px--2">
+  <img class="image image--adaptive w--[32px] h--[32px] lg:w--[44px] lg:h--[44px]" src="{{ icon }}" alt="Prayer Times">
+  <div class="title title--small md:title--base">Add Location</div>
+  <div class="description" data-clamp="2">Configure your city or address in settings</div>
+</div>
+{% else %}
+<div class="flex flex--col flex--center-x flex--center-y gap--xsmall h--full text--center px--2">
+  <img class="image image--adaptive w--[24px] h--[24px] lg:w--[32px] lg:h--[32px]" src="{{ icon }}" alt="Prayer Times">
+  <div class="title title--small">Add Location</div>
+  <div class="description" data-clamp="1">Open settings</div>
+</div>
+{% endif %}
+{% endtemplate %}
+
+{% comment %}
+  TITLE BAR - Standard header for all layouts
+{% endcomment %}
+{% template title_bar %}
+<div class="title_bar">
+  <img class="image image--adaptive" src="{{ icon }}" alt="Prayer Times">
+  <span class="title">{{ title }}</span>
+  {% if instance %}
+  <span class="instance">{{ instance }}</span>
+  {% endif %}
+</div>
+{% endtemplate %}

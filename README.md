@@ -1,4 +1,4 @@
-[![Validate Liquid & YAML](https://github.com/hossain-khan/trmnl-prayer-times/actions/workflows/validate.yml/badge.svg)](https://github.com/hossain-khan/trmnl-prayer-times/actions/workflows/validate.yml) [![Installs](https://trmnl-badges.gohk.xyz/badge/installs?recipe=246906)](https://trmnl.com/recipes/246906) [![Forks](https://trmnl-badges.gohk.xyz/badge/forks?recipe=246906)](https://trmnl.com/recipes/246906)
+[![TRMNL](https://github.com/hossain-khan/trmnl-prayer-times/actions/workflows/trmnl.yml/badge.svg)](https://github.com/hossain-khan/trmnl-prayer-times/actions/workflows/trmnl.yml) [![Installs](https://trmnl-badges.gohk.xyz/badge/installs?recipe=246906)](https://trmnl.com/recipes/246906) [![Forks](https://trmnl-badges.gohk.xyz/badge/forks?recipe=246906)](https://trmnl.com/recipes/246906)
 
 # 🕌 Islamic Prayer Times for TRMNL
 
@@ -51,10 +51,20 @@ Done! Prayer times update daily automatically.
 |---|---|
 | ![Half Vertical](assets/demo/preview-half-vertical.png) | ![Quadrant](assets/demo/preview-quadrant.png) |
 
+## 🛠️ Local Development & Testing
+
+```bash
+npm run serve          # Live preview server (./bin/trmnlp serve)
+npm run lint           # Static TRMNL lint checks (./bin/trmnlp lint)
+npm run test           # Headless browser RSpec suite (./bin/trmnlp test --report report)
+npm run build          # Render PNG previews to _build/ (./bin/trmnlp build --png)
+npm run layout:report  # Regenerate tests/LAYOUT_TESTS.md visual gallery
+```
+
+See [Layout Test Gallery](tests/LAYOUT_TESTS.md) for rendered screenshots across devices, orientations, and data variations.
+
 ## 📚 Documentation
-- [TRMNL Framework v3.2 Documentation](https://trmnl.com/framework/docs/3.2)
-- [Framework v3.2 Enhancement Guide](https://trmnl.com/framework/docs/3.2/v3_enhancement_guide)
-- [Framework v3.2 Upgrade Guide](https://trmnl.com/framework/docs/3.2/v3_upgrade_guide)
+- [TRMNL Framework 3.4 Documentation](https://trmnl.com/framework/docs/3.4)
 - [Getting Started Guide](GETTING_STARTED.md)
 - [Data Source & API Information](DATA_SOURCE.md)
 - [Contributing Guidelines](CONTRIBUTING.md)
