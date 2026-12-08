@@ -128,7 +128,7 @@ RSpec.describe 'Islamic Prayer Times' do
         '2025-01-01T23:45:00-05:00' => nil,
         '2025-01-01T02:00:00-05:00' => nil
       }.each do |timestamp, expected_active|
-        it "highlights #{expected_active || 'nothing'} at #{timestamp}" do
+        it "highlights #{expected_active || 'nothing'} at #{timestamp} without layout issues" do
           screen = trmnl.render(
             view: 'full',
             now: timestamp,
@@ -140,6 +140,35 @@ RSpec.describe 'Islamic Prayer Times' do
           else
             expect(screen).not_to have_css('.bg--black')
           end
+          expect(screen).to have_no_cut_text
+          expect(screen).to have_no_overflow
+          expect(screen).to have_no_problems
+        end
+      end
+
+      %w[full half_horizontal half_vertical quadrant].each do |view|
+        it "renders Isha and post-Midnight gap cleanly across #{view}" do
+          isha_screen = trmnl.render(
+            view:,
+            now: '2025-01-01T21:00:00-05:00',
+            mocks: window_mocks,
+            custom_fields: custom_fields.merge('highlight_prayer_mode' => 'current')
+          )
+          expect(isha_screen).to have_css('.bg--black', text: 'Isha')
+          expect(isha_screen).to have_no_cut_text
+          expect(isha_screen).to have_no_overflow
+          expect(isha_screen).to have_no_problems
+
+          gap_screen = trmnl.render(
+            view:,
+            now: '2025-01-01T23:45:00-05:00',
+            mocks: window_mocks,
+            custom_fields: custom_fields.merge('highlight_prayer_mode' => 'current')
+          )
+          expect(gap_screen).not_to have_css('.bg--black')
+          expect(gap_screen).to have_no_cut_text
+          expect(gap_screen).to have_no_overflow
+          expect(gap_screen).to have_no_problems
         end
       end
 
@@ -209,6 +238,14 @@ RSpec.describe 'Islamic Prayer Times' do
         payload: nil,
         fields: { 'time_format' => '24h', 'show_hijri_date' => 'false', 'custom_title' => '', 'highlight_prayer_mode' => 'next' },
         expected_text: '23:38'
+      },
+      {
+        id: 'after_midnight',
+        label: 'Post-Midnight gap (no prayer highlighted)',
+        payload: nil,
+        now: '2025-01-01T11:00:00Z',
+        fields: { 'time_format' => '12h', 'show_hijri_date' => 'true', 'highlight_prayer_mode' => 'current' },
+        expected_text: '11:10 AM'
       }
     ]
 
@@ -239,7 +276,7 @@ RSpec.describe 'Islamic Prayer Times' do
                   view:,
                   device:,
                   orientation:,
-                  now: '2025-01-01T18:00:00Z',
+                  now: scenario[:now] || '2025-01-01T18:00:00Z',
                   mocks: scenario_mocks,
                   custom_fields: custom_fields.merge(scenario[:fields])
                 )
