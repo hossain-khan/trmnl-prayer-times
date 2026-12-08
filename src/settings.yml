@@ -24,7 +24,8 @@ framework_version: latest
 strategy: polling
 
 # Refresh Interval / Fastest Refresh Rate (in minutes)
-refresh_interval: 1440
+# Refreshes every 15 minutes so active prayer highlights stay current across prayer windows
+refresh_interval: 15
 
 # Polling URL: Aladhan timingsByAddress endpoint
 # Docs: https://aladhan.com/prayer-times-api#get-/timingsByAddress/
