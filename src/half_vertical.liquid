@@ -6,7 +6,13 @@
   ============================================================================
 {% endcomment %}
 
-<div class="layout layout--col flex--center gap--small">
+<div class="layout layout--col flex--center gap--small" style="position: relative;">
+  {% comment %} Corner Images - Square px sizing so corners stay flush in landscape & portrait {% endcomment %}
+  <img class="image image--adaptive w--[64px] h--[64px] lg:w--[96px] lg:h--[96px]" src="{{ icon_corner }}" alt="Corner Top-Left" style="position: absolute; top: 0; left: 0; transform: scaleX(-1);">
+  <img class="image image--adaptive w--[64px] h--[64px] lg:w--[96px] lg:h--[96px]" src="{{ icon_corner }}" alt="Corner Top-Right" style="position: absolute; top: 0; right: 0;">
+  <img class="image image--adaptive w--[64px] h--[64px] lg:w--[96px] lg:h--[96px]" src="{{ icon_corner }}" alt="Corner Bottom-Left" style="position: absolute; bottom: 0; left: 0; transform: rotate(180deg);">
+  <img class="image image--adaptive w--[64px] h--[64px] lg:w--[96px] lg:h--[96px]" src="{{ icon_corner }}" alt="Corner Bottom-Right" style="position: absolute; bottom: 0; right: 0; transform: rotate(180deg) scaleX(-1);">
+
   {% if prayer_data and timings.Fajr %}
     <div class="flex flex--row flex--wrap flex--center-x gap--small lg:gap--medium w--full w--min-0">
       {% assign is_fajr = false %}{% if active_prayer == 'Fajr' %}{% assign is_fajr = true %}{% endif %}
