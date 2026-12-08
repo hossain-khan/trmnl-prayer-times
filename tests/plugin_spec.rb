@@ -198,6 +198,129 @@ RSpec.describe 'Islamic Prayer Times' do
         )
         expect(past_islamic_midnight).not_to have_css('.bg--black')
       end
+
+      {
+        '2025-01-01T02:00:00-05:00' => 'Fajr',
+        '2025-01-01T09:00:00-05:00' => 'Dhuhr',
+        '2025-01-01T13:00:00-05:00' => 'Asr',
+        '2025-01-01T16:00:00-05:00' => 'Maghrib',
+        '2025-01-01T18:00:00-05:00' => 'Isha',
+        '2025-01-01T21:00:00-05:00' => 'Fajr'
+      }.each do |timestamp, expected_next|
+        it "highlights next prayer #{expected_next} with NEXT PRAYER badge at #{timestamp} when mode is next" do
+          screen = trmnl.render(
+            view: 'full',
+            now: timestamp,
+            mocks: window_mocks,
+            custom_fields: custom_fields.merge('highlight_prayer_mode' => 'next')
+          )
+          expect(screen).to have_css('.bg--black', text: expected_next)
+          expect(screen).to have_css('.label--inverted', text: 'NEXT PRAYER')
+          expect(screen).not_to have_css('.label--inverted', text: /NOW:/)
+          expect(screen).to have_no_cut_text
+          expect(screen).to have_no_overflow
+          expect(screen).to have_no_problems
+        end
+      end
+
+      %w[full half_horizontal half_vertical quadrant].each do |view|
+        it "highlights upcoming prayer and shows NEXT PRAYER badge on #{view} when mode is next" do
+          screen = trmnl.render(
+            view:,
+            now: '2025-01-01T13:00:00-05:00',
+            mocks: window_mocks,
+            custom_fields: custom_fields.merge('highlight_prayer_mode' => 'next')
+          )
+          expect(screen).to have_css('.bg--black', text: 'Asr')
+          expect(screen).to have_css('.label--inverted', text: 'NEXT PRAYER')
+          expect(screen).not_to have_css('.label--inverted', text: /NOW:/)
+          expect(screen).to have_no_cut_text
+          expect(screen).to have_no_overflow
+          expect(screen).to have_no_problems
+        end
+      end
+
+      it 'disables prayer row highlighting when mode is off' do
+        screen = trmnl.render(
+          view: 'full',
+          now: '2025-01-01T13:00:00-05:00',
+          mocks: window_mocks,
+          custom_fields: custom_fields.merge('highlight_prayer_mode' => 'off')
+        )
+        expect(screen).not_to have_css('.bg--black')
+        expect(screen).to have_css('.label--inverted', text: 'NEXT PRAYER')
+        expect(screen).to have_no_overflow
+        expect(screen).to have_no_problems
+      end
+
+      it "switches Dhuhr to Jumu'ah on Fridays across hero, badge, and timetable" do
+        friday_payload = JSON.parse(JSON.generate(window_payload))
+        friday_payload['data']['date']['gregorian']['weekday']['en'] = 'Friday'
+        friday_mocks = { '*' => { json: friday_payload } }
+
+        before_jumuah = trmnl.render(
+          view: 'full',
+          now: '2025-01-03T09:00:00-05:00',
+          mocks: friday_mocks,
+          custom_fields: custom_fields.merge('highlight_prayer_mode' => 'next')
+        )
+        expect(before_jumuah).to have_css('.bg--black', text: "Jumu'ah")
+        expect(before_jumuah).to have_css('.label--inverted', text: 'NEXT PRAYER')
+        expect(before_jumuah).not_to have_text('Dhuhr')
+
+        during_jumuah = trmnl.render(
+          view: 'full',
+          now: '2025-01-03T13:00:00-05:00',
+          mocks: friday_mocks,
+          custom_fields: custom_fields.merge('highlight_prayer_mode' => 'current')
+        )
+        expect(during_jumuah).to have_css('.bg--black', text: "Jumu'ah")
+        expect(during_jumuah).to have_css('.label--inverted', text: "NOW: JUMU'AH")
+        expect(during_jumuah).to have_no_cut_text
+        expect(during_jumuah).to have_no_overflow
+      end
+
+      it 'renders accurate next-prayer countdown and window progress across windows' do
+        morning = trmnl.render(
+          view: 'full',
+          now: '2025-01-01T06:00:00-05:00',
+          mocks: window_mocks,
+          custom_fields: custom_fields.merge('highlight_prayer_mode' => 'current')
+        )
+        expect(morning).to have_text('in ~6h 30m')
+        expect(morning).to have_text('7% elapsed')
+
+        pre_dhuhr = trmnl.render(
+          view: 'full',
+          now: '2025-01-01T12:00:00-05:00',
+          mocks: window_mocks,
+          custom_fields: custom_fields.merge('highlight_prayer_mode' => 'current')
+        )
+        expect(pre_dhuhr).to have_text('in ~30m')
+        expect(pre_dhuhr).to have_text('92% elapsed')
+
+        night = trmnl.render(
+          view: 'full',
+          now: '2025-01-01T21:00:00-05:00',
+          mocks: window_mocks,
+          custom_fields: custom_fields.merge('highlight_prayer_mode' => 'current')
+        )
+        expect(night).to have_text('in ~8h 30m')
+        expect(night).to have_text('17% elapsed')
+      end
+
+      it 'falls back cleanly for empty custom_title and disabled Hijri date' do
+        screen = trmnl.render(
+          view: 'half_horizontal',
+          now: '2025-01-01T13:00:00-05:00',
+          mocks: window_mocks,
+          custom_fields: custom_fields.merge('custom_title' => '', 'show_hijri_date' => 'false')
+        )
+        expect(screen).to have_css('.title_bar .title', text: 'Prayer Times')
+        expect(screen).to have_css('.title_bar .instance', text: 'Toronto')
+        expect(screen).to have_no_overflow
+        expect(screen).to have_no_problems
+      end
     end
   end
 

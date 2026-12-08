@@ -52,7 +52,7 @@
 {% endcomment %}
 {% assign highlight_mode = trmnl.plugin_settings.custom_fields_values.highlight_prayer_mode %}
 {% assign old_highlight = trmnl.plugin_settings.custom_fields_values.highlight_active_prayer %}
-{% if highlight_mode == nil %}
+{% if highlight_mode == nil or highlight_mode == "" %}
   {% if old_highlight == false or old_highlight == "false" %}
     {% assign highlight_mode = "off" %}
   {% else %}
@@ -194,6 +194,17 @@
       {% endif %}
     {% endif %}
   {% endif %}
+{% endif %}
+
+{% if highlight_mode != "next" and active_prayer %}
+  {% if active_prayer == "Dhuhr" and is_friday %}
+    {% assign hero_badge_label = "NOW: JUMU'AH" %}
+  {% else %}
+    {% assign active_upper = active_prayer | upcase %}
+    {% assign hero_badge_label = "NOW: " | append: active_upper %}
+  {% endif %}
+{% else %}
+  {% assign hero_badge_label = "NEXT PRAYER" %}
 {% endif %}
 
 {% comment %}
