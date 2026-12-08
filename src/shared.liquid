@@ -61,11 +61,22 @@
   {% assign asr_parts = timings.Asr | split: ":" %}
   {% assign asr_mins = asr_parts[0] | times: 60 | plus: asr_parts[1] %}
 
+  {% assign sunset_str = timings.Sunset | default: timings.Maghrib %}
+  {% assign sunset_parts = sunset_str | split: ":" %}
+  {% assign sunset_mins = sunset_parts[0] | times: 60 | plus: sunset_parts[1] %}
+
   {% assign maghrib_parts = timings.Maghrib | split: ":" %}
   {% assign maghrib_mins = maghrib_parts[0] | times: 60 | plus: maghrib_parts[1] %}
 
   {% assign isha_parts = timings.Isha | split: ":" %}
   {% assign isha_mins = isha_parts[0] | times: 60 | plus: isha_parts[1] %}
+
+  {% if timings.Midnight %}
+    {% assign midnight_parts = timings.Midnight | split: ":" %}
+    {% assign midnight_mins = midnight_parts[0] | times: 60 | plus: midnight_parts[1] %}
+  {% else %}
+    {% assign midnight_mins = 1440 %}
+  {% endif %}
 
   {% if highlight_mode == "next" %}
     {% if current_mins < fajr_mins %}
@@ -82,15 +93,23 @@
       {% assign active_prayer = "Fajr" %}
     {% endif %}
   {% else %}
+    {% comment %}
+      Active Waqt windows per Sahih Muslim 612:
+      Fajr -> Sunrise | Dhuhr -> Asr | Asr -> Sunset | Maghrib -> Isha | Isha -> Islamic Midnight
+    {% endcomment %}
     {% if current_mins >= fajr_mins and current_mins < sunrise_mins %}
       {% assign active_prayer = "Fajr" %}
     {% elsif current_mins >= dhuhr_mins and current_mins < asr_mins %}
       {% assign active_prayer = "Dhuhr" %}
-    {% elsif current_mins >= asr_mins and current_mins < maghrib_mins %}
+    {% elsif current_mins >= asr_mins and current_mins < sunset_mins %}
       {% assign active_prayer = "Asr" %}
     {% elsif current_mins >= maghrib_mins and current_mins < isha_mins %}
       {% assign active_prayer = "Maghrib" %}
-    {% elsif current_mins >= isha_mins or current_mins < fajr_mins %}
+    {% elsif midnight_mins >= isha_mins %}
+      {% if current_mins >= isha_mins and current_mins < midnight_mins %}
+        {% assign active_prayer = "Isha" %}
+      {% endif %}
+    {% elsif current_mins >= isha_mins or current_mins < midnight_mins %}
       {% assign active_prayer = "Isha" %}
     {% endif %}
   {% endif %}
