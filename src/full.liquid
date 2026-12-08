@@ -55,7 +55,10 @@
           </div>
           {% endif %}
           <div class="flex flex--col w--min-0">
-            <span class="label label--small 1bit:text--black">Sunrise</span>
+            <div class="flex flex--row flex--center-y gap--xsmall">
+              <img class="image image--adaptive w--[14px] h--[14px] lg:w--[18px] lg:h--[18px]" src="{{ sunrise_icon_data_uri }}" alt="">
+              <span class="label label--small 1bit:text--black">Sunrise</span>
+            </div>
             <span class="value value--xsmall lg:value--small value--tnums">{% if time_format == '12h' %}{% render "format_time_12h", time: sunrise %}{% else %}{{ sunrise }}{% endif %}</span>
           </div>
           {% if midnight %}
@@ -72,7 +75,7 @@
         {% assign is_fajr = false %}{% if active_prayer == 'Fajr' %}{% assign is_fajr = true %}{% endif %}
         {% render "schedule_row", row_label: "Fajr فجر", time: timings.Fajr, time_format: time_format, is_active: is_fajr, compact: false %}
 
-        {% render "schedule_row", row_label: "Sunrise شروق", time: sunrise, time_format: time_format, is_active: false, compact: false %}
+        {% render "schedule_row", row_label: "Sunrise شروق", time: sunrise, time_format: time_format, is_active: false, compact: false, icon: sunrise_icon_data_uri %}
 
         {% assign is_dhuhr = false %}{% if active_prayer == 'Dhuhr' %}{% assign is_dhuhr = true %}{% endif %}
         {% render "schedule_row", row_label: dhuhr_label, time: timings.Dhuhr, time_format: time_format, is_active: is_dhuhr, compact: false %}
