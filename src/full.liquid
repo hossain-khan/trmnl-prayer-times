@@ -28,17 +28,22 @@
         </div>
 
         <div class="flex flex--col flex--center-y gap--xsmall lg:gap--small w--full w--max-full w--min-0">
-          <div class="flex flex--row flex--start w--full">
-            {% if active_prayer %}
-              <span class="label label--small label--inverted">NOW: {{ active_prayer | upcase }}</span>
-            {% else %}
-              <span class="label label--small label--inverted">NEXT PRAYER</span>
-            {% endif %}
+          <div class="flex flex--row flex--between flex--center-y gap--small w--full w--max-full w--min-0">
+            <div class="flex flex--col gap--xsmall w--min-0">
+              <div class="flex flex--row flex--start w--full">
+                {% if active_prayer %}
+                  <span class="label label--small label--inverted">NOW: {{ active_prayer | upcase }}</span>
+                {% else %}
+                  <span class="label label--small label--inverted">NEXT PRAYER</span>
+                {% endif %}
+              </div>
+              <span class="title title--large md:title--xlarge lg:title--xxlarge w--full" data-clamp="1">{{ next_prayer }}</span>
+              <span class="value value--large md:value--xlarge lg:value--xxlarge value--tnums w--full w--max-full w--min-0" data-fit-value="true">
+                {% if time_format == '12h' %}{% render "format_time_12h", time: next_prayer_time %}{% else %}{{ next_prayer_time }}{% endif %}
+              </span>
+            </div>
+            <img class="image image--adaptive w--[72px] h--[72px] lg:w--[100px] lg:h--[100px]" src="{{ icon_praying }}" alt="Praying">
           </div>
-          <span class="title title--large md:title--xlarge lg:title--xxlarge w--full" data-clamp="1">{{ next_prayer }}</span>
-          <span class="value value--large md:value--xlarge lg:value--xxlarge value--tnums w--full w--max-full w--min-0" data-fit-value="true">
-            {% if time_format == '12h' %}{% render "format_time_12h", time: next_prayer_time %}{% else %}{{ next_prayer_time }}{% endif %}
-          </span>
           {% render "window_progress_bar", progress: window_progress %}
           <div class="flex flex--row flex--between w--full w--min-0">
             <span class="label label--small 1bit:text--black">{{ window_progress }}% elapsed</span>
