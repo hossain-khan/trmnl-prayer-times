@@ -57,16 +57,19 @@ RSpec.describe 'Islamic Prayer Times' do
       expect(screen).to have_no_problems
     end
 
-    it 'formats times in 12-hour format when time_format is 12h' do
-      screen = trmnl.render(
-        view: 'full',
-        mocks:,
-        custom_fields: custom_fields.merge('time_format' => '12h')
-      )
-      expect(screen).to have_text('11:10 AM')
-      expect(screen).to have_text('5:28 PM')
-      expect(screen).to have_no_overflow
-      expect(screen).to have_no_problems
+    %w[full half_horizontal half_vertical quadrant].each do |view|
+      it "formats times in 12-hour format on #{view} when time_format is 12h" do
+        screen = trmnl.render(
+          view:,
+          mocks:,
+          custom_fields: custom_fields.merge('time_format' => '12h')
+        )
+        expect(screen).to have_text('11:10 AM')
+        expect(screen).to have_text('5:28 PM')
+        expect(screen).to have_no_cut_text
+        expect(screen).to have_no_overflow
+        expect(screen).to have_no_problems
+      end
     end
 
     it 'hides Hijri date when show_hijri_date is false' do
