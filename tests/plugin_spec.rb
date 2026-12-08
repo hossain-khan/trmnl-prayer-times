@@ -10,7 +10,7 @@ RSpec.describe 'Islamic Prayer Times' do
   end
 
   let(:polling_url) do
-    'https://api.aladhan.com/v1/timingsByAddress/now?address=Toronto&method=3'
+    'https://api.aladhan.com/v1/timingsByAddress/now?address=Toronto&method=3&school=0&adjustment=0'
   end
 
   let(:mocks) do
@@ -28,6 +28,8 @@ RSpec.describe 'Islamic Prayer Times' do
     {
       'address' => 'Toronto',
       'method' => '3',
+      'school' => '0',
+      'hijri_adjustment' => '0',
       'time_format' => '24h',
       'show_hijri_date' => 'true',
       'custom_title' => 'Prayer Times',

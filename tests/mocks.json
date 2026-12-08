@@ -1,4 +1,103 @@
 {
+  "*": {
+    "json": {
+      "code": 200,
+      "status": "OK",
+      "data": {
+        "timings": {
+          "Fajr": "11:10",
+          "Sunrise": "12:56",
+          "Dhuhr": "17:28",
+          "Asr": "19:42",
+          "Sunset": "21:52",
+          "Maghrib": "21:51",
+          "Isha": "23:38",
+          "Imsak": "11:02",
+          "Midnight": "05:15",
+          "Firstthird": "02:52",
+          "Lastthird": "07:51"
+        },
+        "date": {
+          "readable": "01 Jan 2025",
+          "timestamp": "1735714800",
+          "hijri": {
+            "date": "01-07-1446",
+            "format": "DD-MM-YYYY",
+            "day": "1",
+            "weekday": {
+              "en": "Al Arba'a",
+              "ar": "\u0627\u0644\u0627\u0631\u0628\u0639\u0627\u0621"
+            },
+            "month": {
+              "number": 7,
+              "en": "Rajab",
+              "ar": "\u0631\u064e\u062c\u064e\u0628",
+              "days": 30
+            },
+            "year": "1446",
+            "designation": {
+              "abbreviated": "AH",
+              "expanded": "Anno Hegirae"
+            },
+            "holidays": [
+              "Beginning of the holy months"
+            ],
+            "adjustedHolidays": [],
+            "method": "UAQ"
+          },
+          "gregorian": {
+            "date": "01-01-2025",
+            "format": "DD-MM-YYYY",
+            "day": "01",
+            "weekday": {
+              "en": "Wednesday"
+            },
+            "month": {
+              "number": 1,
+              "en": "January"
+            },
+            "year": "2025",
+            "designation": {
+              "abbreviated": "AD",
+              "expanded": "Anno Domini"
+            },
+            "lunarSighting": false
+          }
+        },
+        "meta": {
+          "latitude": 8.8888888,
+          "longitude": 7.7777777,
+          "timezone": "UTC",
+          "method": {
+            "id": 3,
+            "name": "Muslim World League",
+            "params": {
+              "Fajr": 18,
+              "Isha": 17
+            },
+            "location": {
+              "latitude": 51.5194682,
+              "longitude": -0.1360365
+            }
+          },
+          "latitudeAdjustmentMethod": "ANGLE_BASED",
+          "midnightMode": "STANDARD",
+          "school": "STANDARD",
+          "offset": {
+            "Imsak": "5",
+            "Fajr": "3",
+            "Sunrise": "5",
+            "Dhuhr": "7",
+            "Asr": "9",
+            "Maghrib": "-1",
+            "Sunset": 0,
+            "Isha": "8",
+            "Midnight": "-6"
+          }
+        }
+      }
+    }
+  },
   "https://api.aladhan.com/v1/timingsByAddress/now": {
     "json": {
       "code": 200,
@@ -98,7 +197,7 @@
       }
     }
   },
-  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=1": {
+  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=1&school=0&adjustment=0": {
     "json": {
       "code": 200,
       "status": "OK",
@@ -197,7 +296,7 @@
       }
     }
   },
-  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=2": {
+  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=2&school=0&adjustment=0": {
     "json": {
       "code": 200,
       "status": "OK",
@@ -296,7 +395,7 @@
       }
     }
   },
-  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=3": {
+  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=3&school=0&adjustment=0": {
     "json": {
       "code": 200,
       "status": "OK",
@@ -395,7 +494,7 @@
       }
     }
   },
-  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=4": {
+  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=4&school=0&adjustment=0": {
     "json": {
       "code": 200,
       "status": "OK",
@@ -494,7 +593,7 @@
       }
     }
   },
-  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=5": {
+  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=5&school=0&adjustment=0": {
     "json": {
       "code": 200,
       "status": "OK",
@@ -593,7 +692,7 @@
       }
     }
   },
-  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=8": {
+  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=8&school=0&adjustment=0": {
     "json": {
       "code": 200,
       "status": "OK",
@@ -692,7 +791,7 @@
       }
     }
   },
-  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=9": {
+  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=9&school=0&adjustment=0": {
     "json": {
       "code": 200,
       "status": "OK",
@@ -791,7 +890,7 @@
       }
     }
   },
-  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=10": {
+  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=10&school=0&adjustment=0": {
     "json": {
       "code": 200,
       "status": "OK",
@@ -890,7 +989,7 @@
       }
     }
   },
-  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=11": {
+  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=11&school=0&adjustment=0": {
     "json": {
       "code": 200,
       "status": "OK",
@@ -989,7 +1088,7 @@
       }
     }
   },
-  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=12": {
+  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=12&school=0&adjustment=0": {
     "json": {
       "code": 200,
       "status": "OK",
@@ -1088,7 +1187,7 @@
       }
     }
   },
-  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=17": {
+  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=17&school=0&adjustment=0": {
     "json": {
       "code": 200,
       "status": "OK",
@@ -1187,7 +1286,7 @@
       }
     }
   },
-  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=21": {
+  "https://api.aladhan.com/v1/timingsByAddress/now?address=&method=21&school=0&adjustment=0": {
     "json": {
       "code": 200,
       "status": "OK",
