@@ -12,7 +12,7 @@
       {% comment %} Left: Next-Prayer Hero + Progress Bar {% endcomment %}
       <div class="flex flex--col flex--center gap--xsmall lg:gap--small w--full w--max-full w--min-0">
         <div class="flex flex--row flex--between flex--center-y w--full w--min-0">
-          <span class="label label--small label--inverted">{% if active_prayer %}NOW: {{ active_prayer | upcase }}{% else %}NEXT PRAYER{% endif %}</span>
+          <span class="label label--small label--inverted">{{ hero_badge_label }}</span>
           <span class="label label--small 1bit:text--black">{{ time_left_label }}</span>
         </div>
         <div class="flex flex--row flex--baseline flex--between gap--small w--full w--max-full w--min-0">

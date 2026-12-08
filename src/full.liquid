@@ -31,11 +31,7 @@
           <div class="flex flex--row flex--between flex--center-y gap--small w--full w--max-full w--min-0">
             <div class="flex flex--col gap--xsmall w--min-0">
               <div class="flex flex--row flex--start w--full">
-                {% if active_prayer %}
-                  <span class="label label--small label--inverted">NOW: {{ active_prayer | upcase }}</span>
-                {% else %}
-                  <span class="label label--small label--inverted">NEXT PRAYER</span>
-                {% endif %}
+                <span class="label label--small label--inverted">{{ hero_badge_label }}</span>
               </div>
               <span class="title title--large md:title--xlarge lg:title--xxlarge w--full" data-clamp="1">{{ next_prayer }}</span>
               <span class="value value--large md:value--xlarge lg:value--xxlarge value--tnums w--full w--max-full w--min-0" data-fit-value="true">
