@@ -7,7 +7,11 @@
 {% endcomment %}
 
 <div class="layout layout--col gap--small lg:gap--medium" style="position: relative;">
-  {% comment %} Corner Images - Square px sizing so corners stay flush in landscape & portrait {% endcomment %}
+  {% comment %}
+    Corner Images - Square px sizing so corners stay flush in landscape & portrait.
+    Inline `position: absolute` / `transform` is used intentionally because Framework 3.4
+    has no native absolute-positioning or rotate/flip utilities (`limited_inline_styles` ignored in .trmnlp.yml).
+  {% endcomment %}
   <img class="image image--adaptive w--[72px] h--[72px] portrait:w--[64px] portrait:h--[64px] lg:w--[108px] lg:h--[108px]" src="{{ icon_corner }}" alt="Corner Top-Left" style="position: absolute; top: 0; left: 0; transform: scaleX(-1);">
   <img class="image image--adaptive w--[72px] h--[72px] portrait:w--[64px] portrait:h--[64px] lg:w--[108px] lg:h--[108px]" src="{{ icon_corner }}" alt="Corner Top-Right" style="position: absolute; top: 0; right: 0;">
   <img class="image image--adaptive w--[72px] h--[72px] portrait:w--[64px] portrait:h--[64px] lg:w--[108px] lg:h--[108px]" src="{{ icon_corner }}" alt="Corner Bottom-Left" style="position: absolute; bottom: 0; left: 0; transform: rotate(180deg);">
