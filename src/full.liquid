@@ -7,11 +7,11 @@
 {% endcomment %}
 
 <div class="layout layout--col gap--small lg:gap--medium" style="position: relative;">
-  {% comment %} Corner Images - 20% of layout with container query responsive sizing {% endcomment %}
-  <img class="image image--adaptive w--[20cqw] h--[20cqh] md:w--[18cqw] md:h--[18cqh] lg:w--[12cqw] lg:h--[12cqh]" src="{{ icon_corner }}" alt="Corner Top-Left" style="position: absolute; top: 0; left: 0; transform: scaleX(-1); object-fit: contain; object-position: top right;">
-  <img class="image image--adaptive w--[20cqw] h--[20cqh] md:w--[18cqw] md:h--[18cqh] lg:w--[12cqw] lg:h--[12cqh]" src="{{ icon_corner }}" alt="Corner Top-Right" style="position: absolute; top: 0; right: 0; object-fit: contain; object-position: top right;">
-  <img class="image image--adaptive w--[20cqw] h--[20cqh] md:w--[18cqw] md:h--[18cqh] lg:w--[12cqw] lg:h--[12cqh]" src="{{ icon_corner }}" alt="Corner Bottom-Left" style="position: absolute; bottom: 0; left: 0; transform: rotate(180deg); object-fit: contain; object-position: bottom right;">
-  <img class="image image--adaptive w--[20cqw] h--[20cqh] md:w--[18cqw] md:h--[18cqh] lg:w--[12cqw] lg:h--[12cqh]" src="{{ icon_corner }}" alt="Corner Bottom-Right" style="position: absolute; bottom: 0; right: 0; transform: rotate(180deg) scaleX(-1); object-fit: contain; object-position: bottom right;">
+  {% comment %} Corner Images - Square px sizing so corners stay flush in landscape & portrait {% endcomment %}
+  <img class="image image--adaptive w--[72px] h--[72px] portrait:w--[64px] portrait:h--[64px] lg:w--[108px] lg:h--[108px]" src="{{ icon_corner }}" alt="Corner Top-Left" style="position: absolute; top: 0; left: 0; transform: scaleX(-1);">
+  <img class="image image--adaptive w--[72px] h--[72px] portrait:w--[64px] portrait:h--[64px] lg:w--[108px] lg:h--[108px]" src="{{ icon_corner }}" alt="Corner Top-Right" style="position: absolute; top: 0; right: 0;">
+  <img class="image image--adaptive w--[72px] h--[72px] portrait:w--[64px] portrait:h--[64px] lg:w--[108px] lg:h--[108px]" src="{{ icon_corner }}" alt="Corner Bottom-Left" style="position: absolute; bottom: 0; left: 0; transform: rotate(180deg);">
+  <img class="image image--adaptive w--[72px] h--[72px] portrait:w--[64px] portrait:h--[64px] lg:w--[108px] lg:h--[108px]" src="{{ icon_corner }}" alt="Corner Bottom-Right" style="position: absolute; bottom: 0; right: 0; transform: rotate(180deg) scaleX(-1);">
 
   {% if prayer_data and timings.Fajr %}
     {% comment %} Date & Sunrise Header {% endcomment %}
