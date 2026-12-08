@@ -16,6 +16,10 @@ custom_fields:
 
 time_zone: America/Toronto
 
+# Absolute corner geometry on error_state requires inline positioning styles
+ignored_lint_rules:
+  - limited_inline_styles
+
 variables:
   code: 200
   status: "OK"

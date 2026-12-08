@@ -207,6 +207,8 @@
 </svg>
 {%- endcapture -%}
 {%- assign plugin_icon_data_uri = svg_mosque | strip | base64_encode | prepend: "data:image/svg+xml;base64," -%}
+{%- assign icon_corner_full = "data:image/png;base64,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" -%}
+{%- assign icon_corner = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJsAAACdCAMAAACU5vqjAAABOFBMVEUrKysjHx8gICAAAAAjHBwkHx8iGyIcHBwkGxsnJycgICAiHh8iHh8jHh8iHh8iHh8hHR8gHCAiHBwkHR0gHCAjHh8iHh8iHh4iHh8iHR8iHSAhHR8iHh8iHh4iHh8hHh4iHh8jHx8iHx8iHh4hISEiHh8iHh8hHh4mHBwjHR8jHR8iHBwiHh8iHiAgICAiHh4iHh8iHiAiHh8iHiAiHh8iHh8iHh8jHh8iHh4iHh4iHh8iHR8iHh8jHCAiHx8hHx8hHh8jHiAhHh8hHh8kHh4gICAiHx8iHR0iIiIjHR8iHiAiHh8hHh4iHh4iHx8iHR8iHh8iHh8iHR8iHh4zMzMAAAAiHh4iHx8fHx8iHh8iHh8iHh8kHx8hHiAiHx8kGCQhHh4hHh8gICAiHh8jHh8iHiAkHSAhHR/GfPPmAAAAaHRSTlMGOjgAJDkmCRwNGP/2m/mkejclIz+i55/flHGC3n/UVf5Cr28f2POgG4zHLenSMMn32sSB6O3k1kyPz530SKdj3WfsxisQUzUPk7LVZYZbrfLLcpcFAneWIePr/DGRYhVWiiDv5YlPeya7ii4AAAImSURBVHgB7dvlYtswFIZhe2ccpvFWZmZmbsfMDPd/B6tUUo4TRZtJqb/3Tzh5QmY5jtugC3TcRdesSyS77Jp1hURXXU/XnOupBqXpuEzKrCzJcimzLpMon/JUiN9WtNh28b9ssJXq25xy/Spe242yrpvcdqus6bbHdnzDnWMbabrrtd0jXfe57QFpauG2VjqqzY8NNthgS7crdRB1tqt1cVu3cmOPT1tvn1o/s/EqRAPm095Bkg2lDOO24RQPtvNsy48ojVbZxtSbxkk2oVw1GZyte0ppmmo1U2WbJX1z3DaUP2w+JVrIixZTorxab03bEvGCti1rpyHHwQZb7LaVYsNWq2xrRX09wdlMkzbjmsW2vnHY8dUbZ+c31DZjsplUgC0Q29b2v7RDtLtt3KxPWwTt7Z+Ukh0o549v6I/B5nNdxn+wwfZwVlSxzsZKqA022HYHeNxmYbDBBps1toFHvMf2TntTT2CDLWTb4lNZq422EsmewQYbbM1hG3oue2GdjZVQG2ywvXR4r6yx1SiRNthge/2G9za50zfYYBt9J3uPZXLYYIMNtnBt65OyD8ndpgobbB8/8T5jX1uT276UeZv4L8AGm5W2r66sC8tvsPkNNtgO8rIFbH+DDbbobNhnBBtssMH2bc/Td1tsP6IeqwgbbIs/j1q30PbLnu2WsMHmP9hgG/wpSllnY8EGW4h93GP9xv5T2GCDDTbYYIMt5r7/EfX+BadzbTxUzPQyAAAAAElFTkSuQmCC" -%}
 
 {% comment %}
   FORMAT TIME 12H - Convert 24-hour time to 12-hour format
@@ -257,27 +259,41 @@
   ERROR STATE - Plugin unconfigured or missing API data (ePaper safe, no emojis)
 {% endcomment %}
 {% template error_state %}
-{% if size == 'full' %}
-<div class="flex flex--col flex--center-x flex--center-y gap--medium h--full text--center px--4">
-  <img class="image image--adaptive w--[48px] h--[48px] lg:w--[64px] lg:h--[64px]" src="{{ icon }}" alt="Prayer Times">
-  <div class="title title--base md:title--large lg:title--xlarge">Add Location</div>
-  <div class="description md:description--large" data-clamp="3">
-    Enter your location (e.g., "London, UK") in plugin settings to see prayer times.
-  </div>
+<div class="w--full h--full flex flex--col flex--center-x flex--center-y" style="position: relative;">
+  {% if size == 'full' %}
+    <img class="image image--adaptive w--[72px] h--[72px] portrait:w--[64px] portrait:h--[64px] lg:w--[108px] lg:h--[108px]" src="{{ corner_full }}" alt="Corner Top-Left" style="position: absolute; top: 0; left: 0; transform: scaleX(-1);">
+    <img class="image image--adaptive w--[72px] h--[72px] portrait:w--[64px] portrait:h--[64px] lg:w--[108px] lg:h--[108px]" src="{{ corner_full }}" alt="Corner Top-Right" style="position: absolute; top: 0; right: 0;">
+    <img class="image image--adaptive w--[72px] h--[72px] portrait:w--[64px] portrait:h--[64px] lg:w--[108px] lg:h--[108px]" src="{{ corner_full }}" alt="Corner Bottom-Left" style="position: absolute; bottom: 0; left: 0; transform: rotate(180deg);">
+    <img class="image image--adaptive w--[72px] h--[72px] portrait:w--[64px] portrait:h--[64px] lg:w--[108px] lg:h--[108px]" src="{{ corner_full }}" alt="Corner Bottom-Right" style="position: absolute; bottom: 0; right: 0; transform: rotate(180deg) scaleX(-1);">
+    <div class="flex flex--col flex--center-x flex--center-y gap--medium text--center px--4">
+      <img class="image image--adaptive w--[48px] h--[48px] lg:w--[64px] lg:h--[64px]" src="{{ icon }}" alt="Prayer Times">
+      <div class="title title--base md:title--large lg:title--xlarge">Add Location</div>
+      <div class="description md:description--large" data-clamp="3">
+        Enter your location (e.g., "London, UK") in plugin settings to see prayer times.
+      </div>
+    </div>
+  {% elsif size == 'half' %}
+    <img class="image image--adaptive w--[56px] h--[56px] lg:w--[84px] lg:h--[84px]" src="{{ corner }}" alt="Corner Top-Left" style="position: absolute; top: 0; left: 0; transform: scaleX(-1);">
+    <img class="image image--adaptive w--[56px] h--[56px] lg:w--[84px] lg:h--[84px]" src="{{ corner }}" alt="Corner Top-Right" style="position: absolute; top: 0; right: 0;">
+    <img class="image image--adaptive w--[56px] h--[56px] lg:w--[84px] lg:h--[84px]" src="{{ corner }}" alt="Corner Bottom-Left" style="position: absolute; bottom: 0; left: 0; transform: rotate(180deg);">
+    <img class="image image--adaptive w--[56px] h--[56px] lg:w--[84px] lg:h--[84px]" src="{{ corner }}" alt="Corner Bottom-Right" style="position: absolute; bottom: 0; right: 0; transform: rotate(180deg) scaleX(-1);">
+    <div class="flex flex--col flex--center-x flex--center-y gap--small text--center px--4">
+      <img class="image image--adaptive w--[32px] h--[32px] lg:w--[44px] lg:h--[44px]" src="{{ icon }}" alt="Prayer Times">
+      <div class="title title--small md:title--base">Add Location</div>
+      <div class="description" data-clamp="2">Configure your city or address in settings</div>
+    </div>
+  {% else %}
+    <img class="image image--adaptive w--[40px] h--[40px] lg:w--[56px] lg:h--[56px]" src="{{ corner }}" alt="Corner Top-Left" style="position: absolute; top: 0; left: 0; transform: scaleX(-1);">
+    <img class="image image--adaptive w--[40px] h--[40px] lg:w--[56px] lg:h--[56px]" src="{{ corner }}" alt="Corner Top-Right" style="position: absolute; top: 0; right: 0;">
+    <img class="image image--adaptive w--[40px] h--[40px] lg:w--[56px] lg:h--[56px]" src="{{ corner }}" alt="Corner Bottom-Left" style="position: absolute; bottom: 0; left: 0; transform: rotate(180deg);">
+    <img class="image image--adaptive w--[40px] h--[40px] lg:w--[56px] lg:h--[56px]" src="{{ corner }}" alt="Corner Bottom-Right" style="position: absolute; bottom: 0; right: 0; transform: rotate(180deg) scaleX(-1);">
+    <div class="flex flex--col flex--center-x flex--center-y gap--xsmall text--center px--4">
+      <img class="image image--adaptive w--[24px] h--[24px] lg:w--[32px] lg:h--[32px]" src="{{ icon }}" alt="Prayer Times">
+      <div class="title title--small">Add Location</div>
+      <div class="description" data-clamp="1">Open settings</div>
+    </div>
+  {% endif %}
 </div>
-{% elsif size == 'half' %}
-<div class="flex flex--col flex--center-x flex--center-y gap--small h--full text--center px--2">
-  <img class="image image--adaptive w--[32px] h--[32px] lg:w--[44px] lg:h--[44px]" src="{{ icon }}" alt="Prayer Times">
-  <div class="title title--small md:title--base">Add Location</div>
-  <div class="description" data-clamp="2">Configure your city or address in settings</div>
-</div>
-{% else %}
-<div class="flex flex--col flex--center-x flex--center-y gap--xsmall h--full text--center px--2">
-  <img class="image image--adaptive w--[24px] h--[24px] lg:w--[32px] lg:h--[32px]" src="{{ icon }}" alt="Prayer Times">
-  <div class="title title--small">Add Location</div>
-  <div class="description" data-clamp="1">Open settings</div>
-</div>
-{% endif %}
 {% endtemplate %}
 
 {% comment %}
