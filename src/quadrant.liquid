@@ -1,6 +1,6 @@
 {% comment %}
   ============================================================================
-  QUADRANT.LIQUID - Concept 2: Compact Next-Prayer Strip + 2-Col Schedule (400x240 OG)
+  QUADRANT.LIQUID - Concept 2: Next-Prayer Hero + 3x2 Mini-Grid (400x240 OG)
   ============================================================================
   Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
   ============================================================================
@@ -9,33 +9,57 @@
 <div class="layout layout--col">
   {% if prayer_data and timings.Fajr %}
     <div class="flex flex--col flex--between gap--xsmall w--full h--full w--min-0">
-      {% comment %} Top Strip: Next Prayer + Time Left + Progress Bar {% endcomment %}
+      {% comment %} Top Hero: Active/Next Badge + Next Prayer Name & Time + Progress Bar {% endcomment %}
       <div class="flex flex--col gap--xsmall w--full w--min-0">
         <div class="flex flex--row flex--between flex--center-y w--full w--min-0">
-          <span class="label label--small label--inverted">NEXT: {{ next_prayer | upcase }}</span>
+          <span class="label label--small label--inverted">{% if active_prayer %}NOW: {{ active_prayer | upcase }}{% else %}NEXT PRAYER{% endif %}</span>
           <span class="label label--small 1bit:text--black">{{ time_left_label }}</span>
+        </div>
+        <div class="flex flex--row flex--baseline flex--between gap--xsmall w--full w--min-0">
+          <span class="title title--small lg:title--base">{{ next_prayer }}</span>
+          <span class="value value--small lg:value--base value--tnums whitespace--nowrap">
+            {% if time_format == '12h' %}{% render "format_time_12h", time: next_prayer_time %}{% else %}{{ next_prayer_time }}{% endif %}
+          </span>
         </div>
         {% render "window_progress_bar", progress: window_progress %}
       </div>
 
-      {% comment %} Compact 2-Column 6-Prayer Grid {% endcomment %}
-      <div class="grid grid--cols-2 gap--xsmall w--full w--min-0">
+      {% comment %} Bottom 3x2 Stacked Mini-Grid (prevents label truncation & PM wrapping) {% endcomment %}
+      <div class="grid grid--cols-3 gap--xsmall w--full w--min-0">
         {% assign is_fajr = false %}{% if active_prayer == 'Fajr' %}{% assign is_fajr = true %}{% endif %}
-        {% render "schedule_row", row_label: "Fajr", time: timings.Fajr, time_format: time_format, is_active: is_fajr, compact: true %}
+        <div class="flex flex--col flex--center py--1 px--1 text--center {% if is_fajr %}bg--black text--white rounded{% else %}border--h-1{% endif %} w--full w--min-0">
+          <span class="label label--small {% if is_fajr %}text--white{% endif %}">Fajr</span>
+          <span class="value value--xxsmall lg:value--xsmall value--tnums {% if is_fajr %}text--white{% endif %} whitespace--nowrap">{% if time_format == '12h' %}{% render "format_time_12h", time: timings.Fajr %}{% else %}{{ timings.Fajr }}{% endif %}</span>
+        </div>
 
-        {% render "schedule_row", row_label: "Sunrise", time: sunrise, time_format: time_format, is_active: false, compact: true %}
+        <div class="flex flex--col flex--center py--1 px--1 text--center border--h-1 w--full w--min-0">
+          <span class="label label--small">Sunrise</span>
+          <span class="value value--xxsmall lg:value--xsmall value--tnums whitespace--nowrap">{% if time_format == '12h' %}{% render "format_time_12h", time: sunrise %}{% else %}{{ sunrise }}{% endif %}</span>
+        </div>
 
         {% assign is_dhuhr = false %}{% if active_prayer == 'Dhuhr' %}{% assign is_dhuhr = true %}{% endif %}
-        {% render "schedule_row", row_label: dhuhr_name, time: timings.Dhuhr, time_format: time_format, is_active: is_dhuhr, compact: true %}
+        <div class="flex flex--col flex--center py--1 px--1 text--center {% if is_dhuhr %}bg--black text--white rounded{% else %}border--h-1{% endif %} w--full w--min-0">
+          <span class="label label--small {% if is_dhuhr %}text--white{% endif %}">{{ dhuhr_name }}</span>
+          <span class="value value--xxsmall lg:value--xsmall value--tnums {% if is_dhuhr %}text--white{% endif %} whitespace--nowrap">{% if time_format == '12h' %}{% render "format_time_12h", time: timings.Dhuhr %}{% else %}{{ timings.Dhuhr }}{% endif %}</span>
+        </div>
 
         {% assign is_asr = false %}{% if active_prayer == 'Asr' %}{% assign is_asr = true %}{% endif %}
-        {% render "schedule_row", row_label: "Asr", time: timings.Asr, time_format: time_format, is_active: is_asr, compact: true %}
+        <div class="flex flex--col flex--center py--1 px--1 text--center {% if is_asr %}bg--black text--white rounded{% else %}border--h-1{% endif %} w--full w--min-0">
+          <span class="label label--small {% if is_asr %}text--white{% endif %}">Asr</span>
+          <span class="value value--xxsmall lg:value--xsmall value--tnums {% if is_asr %}text--white{% endif %} whitespace--nowrap">{% if time_format == '12h' %}{% render "format_time_12h", time: timings.Asr %}{% else %}{{ timings.Asr }}{% endif %}</span>
+        </div>
 
         {% assign is_maghrib = false %}{% if active_prayer == 'Maghrib' %}{% assign is_maghrib = true %}{% endif %}
-        {% render "schedule_row", row_label: "Maghrib", time: timings.Maghrib, time_format: time_format, is_active: is_maghrib, compact: true %}
+        <div class="flex flex--col flex--center py--1 px--1 text--center {% if is_maghrib %}bg--black text--white rounded{% else %}border--h-1{% endif %} w--full w--min-0">
+          <span class="label label--small {% if is_maghrib %}text--white{% endif %}">Maghrib</span>
+          <span class="value value--xxsmall lg:value--xsmall value--tnums {% if is_maghrib %}text--white{% endif %} whitespace--nowrap">{% if time_format == '12h' %}{% render "format_time_12h", time: timings.Maghrib %}{% else %}{{ timings.Maghrib }}{% endif %}</span>
+        </div>
 
         {% assign is_isha = false %}{% if active_prayer == 'Isha' %}{% assign is_isha = true %}{% endif %}
-        {% render "schedule_row", row_label: "Isha", time: timings.Isha, time_format: time_format, is_active: is_isha, compact: true %}
+        <div class="flex flex--col flex--center py--1 px--1 text--center {% if is_isha %}bg--black text--white rounded{% else %}border--h-1{% endif %} w--full w--min-0">
+          <span class="label label--small {% if is_isha %}text--white{% endif %}">Isha</span>
+          <span class="value value--xxsmall lg:value--xsmall value--tnums {% if is_isha %}text--white{% endif %} whitespace--nowrap">{% if time_format == '12h' %}{% render "format_time_12h", time: timings.Isha %}{% else %}{{ timings.Isha }}{% endif %}</span>
+        </div>
       </div>
     </div>
   {% else %}

@@ -24,8 +24,8 @@
         {% render "window_progress_bar", progress: window_progress %}
       </div>
 
-      {% comment %} Middle: Full 6-Row Timetable {% endcomment %}
-      <div class="flex flex--col gap--xsmall w--full w--min-0">
+      {% comment %} Middle: Full 6-Row Timetable (expands to fill vertical space) {% endcomment %}
+      <div class="flex flex--col flex--between flex--grow gap--xsmall w--full w--min-0 py--1">
         {% assign is_fajr = false %}{% if active_prayer == 'Fajr' %}{% assign is_fajr = true %}{% endif %}
         {% render "schedule_row", row_label: "Fajr", time: timings.Fajr, time_format: time_format, is_active: is_fajr, compact: true %}
 
@@ -44,11 +44,11 @@
         {% render "schedule_row", row_label: "Isha", time: timings.Isha, time_format: time_format, is_active: is_isha, compact: true %}
       </div>
 
-      {% comment %} Bottom: Compact Date Summary {% endcomment %}
-      <div class="flex flex--row flex--between w--full w--min-0">
-        <span class="label label--small 1bit:text--black" data-clamp="1">{{ gregorian.weekday.en }}, {{ gregorian.day }} {{ gregorian.month.en }}</span>
+      {% comment %} Bottom: Compact Date Summary (stacks on narrow portrait to avoid truncation) {% endcomment %}
+      <div class="flex flex--row portrait:flex--col portrait:text--center flex--between w--full w--min-0">
+        <span class="label label--small 1bit:text--black">{{ gregorian.weekday.en | slice: 0, 3 }}, {{ gregorian.day }} {{ gregorian.month.en | slice: 0, 3 }}</span>
         {% if show_hijri and hijri and hijri.day %}
-          <span class="label label--small 1bit:text--black" data-clamp="1">{{ hijri.day }} {{ hijri.month.en }}</span>
+          <span class="label label--small 1bit:text--black">{{ hijri.day }} {{ hijri.month.en }}</span>
         {% endif %}
       </div>
     </div>
