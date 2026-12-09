@@ -16,24 +16,27 @@ The bundled references in `.claude/skills/trmnl/references/` are **verbatim copi
 ## 2. Project Layout (`trmnlp` Standard)
 
 ```text
-trmnl-plugin-template/
+trmnl-prayer-times/
 ├── .trmnlp.yml                   # Local dev config, mock custom_fields & sample merge variables
 ├── bin/trmnlp                    # Official CLI wrapper (local `trmnl_preview` gem or `trmnl/trmnlp` Docker image)
+├── scripts/
+│   └── generate-layout-tests-md.js  # Builds tests/LAYOUT_TESTS.md from report/report.json
 ├── src/
-│   ├── settings.yml              # Plugin configuration, framework_version, polling/webhook settings & custom_fields
-│   ├── shared.liquid             # Shared Liquid variables, inline SVG icon, and reusable `{% template %}` partials
+│   ├── settings.yml              # Plugin configuration, framework_version, polling settings & custom_fields
+│   ├── shared.liquid             # Shared Liquid variables, inline SVG/PNG icons, and reusable `{% template %}` partials
 │   ├── full.liquid               # Full screen view (800×480 OG / 1040×780 X)
 │   ├── half_horizontal.liquid    # Half horizontal view (800×240)
 │   ├── half_vertical.liquid      # Half vertical view (400×480)
-│   ├── quadrant.liquid           # Quadrant view (400×240)
-│   ├── transform.js.example      # Optional JavaScript serverless transform template
-│   └── transform.py.example      # Optional Python serverless transform template
+│   └── quadrant.liquid           # Quadrant view (400×240)
 ├── tests/
-│   └── plugin_spec.rb            # RSpec headless browser tests (`it_behaves_like 'a publishable recipe'`)
+│   ├── plugin_spec.rb            # RSpec headless browser tests (`it_behaves_like 'a publishable recipe'`)
+│   ├── LAYOUT_TESTS.md           # Generated visual gallery across devices, orientations & scenarios
+│   └── images/                   # Visual regression screenshots referenced by LAYOUT_TESTS.md
 └── assets/
     ├── icon.svg                  # 512×512 marketplace icon source (SVG)
     ├── icon.png                  # 512×512 marketplace icon (PNG)
-    └── demo/                     # Sample JSON payload and rendered preview screenshots
+    ├── demo/                     # Rendered preview screenshots for README
+    └── sample-response/          # Sample Aladhan API JSON payload (`toronto.json`)
 ```
 
 ## 3. Autonomous Agent Verification Workflow (`./bin/trmnlp`)
