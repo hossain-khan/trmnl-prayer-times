@@ -29,7 +29,7 @@
         {% assign is_fajr = false %}{% if active_prayer == 'Fajr' %}{% assign is_fajr = true %}{% endif %}
         {% render "schedule_row", row_label: "Fajr", time: timings.Fajr, time_format: time_format, is_active: is_fajr, compact: true %}
 
-        {% render "schedule_row", row_label: "Sunrise", time: sunrise, time_format: time_format, is_active: false, compact: true %}
+        {% render "schedule_row", row_label: "Sunrise", time: sunrise, time_format: time_format, is_active: false, compact: true, icon: sunrise_icon_data_uri %}
 
         {% assign is_dhuhr = false %}{% if active_prayer == 'Dhuhr' %}{% assign is_dhuhr = true %}{% endif %}
         {% render "schedule_row", row_label: dhuhr_name, time: timings.Dhuhr, time_format: time_format, is_active: is_dhuhr, compact: true %}
