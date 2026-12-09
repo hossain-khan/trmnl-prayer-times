@@ -22,27 +22,53 @@
           </span>
         </div>
         {% render "window_progress_bar", progress: window_progress %}
+        <div class="hidden portrait:flex flex--row flex--between w--full w--min-0">
+          <span class="label label--small 1bit:text--black">{{ window_progress }}% elapsed</span>
+        </div>
+      </div>
+
+      {% comment %} Portrait-only Visual Anchor: Praying Arch {% endcomment %}
+      <div class="hidden portrait:flex flex--row flex--center-x portrait:py--1 lg:portrait:py--2 w--full">
+        <img class="image image--adaptive w--[56px] h--[56px] lg:w--[88px] lg:h--[88px]" src="{{ icon_praying }}" alt="Praying">
       </div>
 
       {% comment %} Middle: Full 6-Row Timetable (expands to fill vertical space) {% endcomment %}
-      <div class="flex flex--col flex--between flex--grow gap--xsmall w--full w--min-0 py--1">
+      <div class="flex flex--col flex--between flex--grow gap--xsmall lg:portrait:gap--small w--full w--min-0 py--1">
         {% assign is_fajr = false %}{% if active_prayer == 'Fajr' %}{% assign is_fajr = true %}{% endif %}
-        {% render "schedule_row", row_label: "Fajr", time: timings.Fajr, time_format: time_format, is_active: is_fajr, compact: true %}
+        {% render "schedule_row", row_label: "Fajr", time: timings.Fajr, time_format: time_format, is_active: is_fajr, compact: true, portrait_roomy: true %}
 
-        {% render "schedule_row", row_label: "Sunrise", time: sunrise, time_format: time_format, is_active: false, compact: true, icon: sunrise_icon_data_uri %}
+        {% render "schedule_row", row_label: "Sunrise", time: sunrise, time_format: time_format, is_active: false, compact: true, icon: sunrise_icon_data_uri, portrait_roomy: true %}
 
         {% assign is_dhuhr = false %}{% if active_prayer == 'Dhuhr' %}{% assign is_dhuhr = true %}{% endif %}
-        {% render "schedule_row", row_label: dhuhr_name, time: timings.Dhuhr, time_format: time_format, is_active: is_dhuhr, compact: true %}
+        {% render "schedule_row", row_label: dhuhr_name, time: timings.Dhuhr, time_format: time_format, is_active: is_dhuhr, compact: true, portrait_roomy: true %}
 
         {% assign is_asr = false %}{% if active_prayer == 'Asr' %}{% assign is_asr = true %}{% endif %}
-        {% render "schedule_row", row_label: "Asr", time: timings.Asr, time_format: time_format, is_active: is_asr, compact: true %}
+        {% render "schedule_row", row_label: "Asr", time: timings.Asr, time_format: time_format, is_active: is_asr, compact: true, portrait_roomy: true %}
 
         {% assign is_maghrib = false %}{% if active_prayer == 'Maghrib' %}{% assign is_maghrib = true %}{% endif %}
-        {% render "schedule_row", row_label: "Maghrib", time: timings.Maghrib, time_format: time_format, is_active: is_maghrib, compact: true %}
+        {% render "schedule_row", row_label: "Maghrib", time: timings.Maghrib, time_format: time_format, is_active: is_maghrib, compact: true, portrait_roomy: true %}
 
         {% assign is_isha = false %}{% if active_prayer == 'Isha' %}{% assign is_isha = true %}{% endif %}
-        {% render "schedule_row", row_label: "Isha", time: timings.Isha, time_format: time_format, is_active: is_isha, compact: true %}
+        {% render "schedule_row", row_label: "Isha", time: timings.Isha, time_format: time_format, is_active: is_isha, compact: true, portrait_roomy: true %}
       </div>
+
+      {% comment %} Portrait-only Night/Pre-Dawn Metadata (Imsak & Midnight) {% endcomment %}
+      {% if imsak or midnight %}
+      <div class="hidden portrait:flex flex--row flex--between gap--small w--full w--min-0 border--h-1 pt--1 lg:portrait:pt--2">
+        {% if imsak %}
+        <div class="flex flex--col w--min-0">
+          <span class="label label--small 1bit:text--black">Imsak</span>
+          <span class="value value--xsmall lg:portrait:value--small value--tnums">{% if time_format == '12h' %}{% render "format_time_12h", time: imsak %}{% else %}{{ imsak }}{% endif %}</span>
+        </div>
+        {% endif %}
+        {% if midnight %}
+        <div class="flex flex--col text--right w--min-0">
+          <span class="label label--small 1bit:text--black">Midnight</span>
+          <span class="value value--xsmall lg:portrait:value--small value--tnums">{% if time_format == '12h' %}{% render "format_time_12h", time: midnight %}{% else %}{{ midnight }}{% endif %}</span>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
 
       {% comment %} Bottom: Compact Date Summary (stacks on narrow portrait to avoid truncation) {% endcomment %}
       <div class="flex flex--row portrait:flex--col portrait:text--center flex--between w--full w--min-0">
