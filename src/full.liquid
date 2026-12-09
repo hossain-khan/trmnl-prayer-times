@@ -56,7 +56,7 @@
           {% endif %}
           <div class="flex flex--col w--min-0">
             <div class="flex flex--row flex--center-y gap--xsmall">
-              <img class="image image--adaptive w--[14px] h--[14px] lg:w--[18px] lg:h--[18px]" src="{{ sunrise_icon_data_uri }}" alt="">
+              <img class="image image--adaptive w--[16px] h--[16px] lg:w--[22px] lg:h--[22px]" src="{{ sunrise_icon_data_uri }}" alt="">
               <span class="label label--small 1bit:text--black">Sunrise</span>
             </div>
             <span class="value value--xsmall lg:value--small value--tnums">{% if time_format == '12h' %}{% render "format_time_12h", time: sunrise %}{% else %}{{ sunrise }}{% endif %}</span>

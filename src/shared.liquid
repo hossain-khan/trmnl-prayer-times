@@ -219,7 +219,7 @@
 {%- endcapture -%}
 {%- assign plugin_icon_data_uri = svg_mosque | strip | base64_encode | prepend: "data:image/svg+xml;base64," -%}
 {%- capture svg_sunrise -%}
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
   <path d="M12 2v4"/>
   <path d="m4.93 10.93 1.41 1.41"/>
   <path d="M2 18h2"/>
@@ -275,7 +275,7 @@
 <div class="flex flex--row flex--between flex--center-y {% if compact %}px--2 py--1{% else %}px--3 py--1 lg:py--2{% endif %} {% if is_active %}bg--black text--white rounded{% else %}border--h-1{% endif %} w--full w--min-0">
   <div class="flex flex--row flex--center-y gap--xsmall w--min-0">
     {% if icon %}
-      <img class="image image--adaptive {% if compact %}w--[14px] h--[14px] lg:w--[18px] lg:h--[18px]{% else %}w--[16px] h--[16px] lg:w--[20px] lg:h--[20px]{% endif %}" src="{{ icon }}" alt="">
+      <img class="image image--adaptive {% if compact %}w--[18px] h--[18px] lg:w--[22px] lg:h--[22px]{% else %}w--[20px] h--[20px] lg:w--[26px] lg:h--[26px]{% endif %}" src="{{ icon }}" alt="">
     {% endif %}
     <span class="label {% if compact %}label--small{% else %}label--small lg:label--base{% endif %} {% if is_active %}text--white{% endif %} w--min-0" data-clamp="1">{{ row_label }}</span>
   </div>
