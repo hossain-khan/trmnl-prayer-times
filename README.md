@@ -14,6 +14,8 @@ Display accurate Islamic prayer times on your TRMNL e-ink device or BYOD display
 - **Easy Setup**: Enter location, choose calculation method, done
 - **Customizable**: 
   - Prayer highlight (highlight current active prayer window, next upcoming prayer, or disable)
+  - Asr juristic school (`Standard` or `Hanafi`) & Hijri date adjustment (`-2` to `+2` days)
+  - Automatic Friday *Jumu'ah* cue, countdown timer & window progress bar
   - Time format (24-hour or 12-hour)
   - Optional Islamic calendar date (Hijri)
   - Custom plugin title
@@ -31,7 +33,7 @@ Display accurate Islamic prayer times on your TRMNL e-ink device or BYOD display
 1. **Location**: Enter your city or address (e.g., "London, UK", "Paris, France", "New York, USA")
 2. **Calculation Method**: Choose Muslim World League (recommended) or another method that matches your mosque
 3. **Time Format**: Select 24-hour or 12-hour format
-4. **Optional**: Show Hijri date, customize title
+4. **Optional**: Asr juristic school (`Standard` / `Hanafi`), Hijri date toggle & moon-sighting adjustment, prayer highlight mode, custom title
 
 ### Step 3: Pick Layout
 - **Full**: All 5 prayers with dates (best for dedicated space)

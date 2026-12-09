@@ -17,19 +17,21 @@ Once installed, open the plugin settings:
    - Include city and country for best results
 2. **Calculation Method** *(required)*: Choose the method used by your local mosque
    - Default: **Muslim World League (MWL)** – widely used globally
-3. **Time Format**: Choose `24-hour` (default) or `12-hour` format
-4. **Highlight Prayer** *(optional)*: Choose `Current Prayer (Active Waqt)` (default), `Next Upcoming Prayer`, or `Disabled`
-5. **Show Islamic Calendar Date** *(optional)*: Display the Hijri date alongside prayer times
-6. **Custom Plugin Title** *(optional)*: Override the default "Prayer Times" title
+3. **Juristic School (Asr)** *(optional)*: Choose `Standard (Shafi, Maliki, Hanbali)` (default) or `Hanafi`
+4. **Hijri Date Adjustment** *(optional)*: Offset the Islamic calendar date (`-2` to `+2` days) for local moon sighting
+5. **Time Format**: Choose `24-hour` (default) or `12-hour` format
+6. **Highlight Prayer** *(optional)*: Choose `Current Prayer (Active Waqt)` (default), `Next Upcoming Prayer`, or `Disabled`
+7. **Show Islamic Calendar Date** *(optional)*: Display the Hijri date alongside prayer times
+8. **Custom Plugin Title** *(optional)*: Override the default "Prayer Times" title
 
 ## Step 3: Pick a Layout
 
 | Layout | Description |
 |---|---|
-| **Full** | All 5 prayers with date and sunrise — best for a dedicated display |
-| **Half Horizontal** | All 5 prayers in compact cards — side-by-side display |
-| **Half Vertical** | All 5 prayers in compact cards — stacked display |
-| **Quadrant** | All 5 prayers — compact corner display |
+| **Full** | Split next-prayer hero (with progress bar, praying arch & Imsak/Sunrise/Midnight) + full 6-row Arabic/English timetable |
+| **Half Horizontal** | Next-prayer hero + compact 2-column timetable |
+| **Half Vertical** | Stacked hero + 6-row timetable (adds praying arch, `% elapsed`, and Imsak/Midnight in portrait) |
+| **Quadrant** | Compact next-prayer hero + 3×2 mini-grid |
 
 ## Step 4: Done!
 
@@ -70,10 +72,10 @@ trmnl-prayer-times/
 
 ### Sample API Response
 
-The plugin polls the [Aladhan API](https://aladhan.com/prayer-times-api) daily:
+The plugin polls the [Aladhan API](https://aladhan.com/prayer-times-api):
 
 ```
-GET https://api.aladhan.com/v1/timingsByAddress/now?address={address}&method={method}
+GET https://api.aladhan.com/v1/timingsByAddress/now?address={address}&method={method}&school={school}&adjustment={hijri_adjustment}
 ```
 
 See `assets/sample-response/toronto.json` for the full response structure.
@@ -82,11 +84,13 @@ Key fields used in templates:
 
 ```
 data.timings.Fajr       ← Fajr prayer time (HH:mm)
-data.timings.Dhuhr      ← Dhuhr prayer time (HH:mm)
+data.timings.Sunrise    ← Sunrise time (HH:mm)
+data.timings.Dhuhr      ← Dhuhr (or Friday Jumu'ah) prayer time (HH:mm)
 data.timings.Asr        ← Asr prayer time (HH:mm)
 data.timings.Maghrib    ← Maghrib prayer time (HH:mm)
 data.timings.Isha       ← Isha prayer time (HH:mm)
-data.timings.Sunrise    ← Sunrise time (HH:mm)
+data.timings.Imsak      ← Imsak time (HH:mm)
+data.timings.Midnight   ← Islamic midnight (HH:mm)
 data.date.gregorian     ← Gregorian date (day, month, weekday, year)
 data.date.hijri         ← Hijri/Islamic date (day, month, year)
 ```

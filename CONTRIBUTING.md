@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for your interest in contributing to this TRMNL plugin template!
+Thank you for your interest in contributing to the **Islamic Prayer Times** TRMNL plugin!
 
 ## How to Contribute
 
@@ -41,9 +41,9 @@ Have an idea to make the template better?
    - Keep code clean and consistent
 
 4. **Test your changes**
-   - Test in TRMNL Markup Editor
-   - Verify all layouts still work
-   - Check responsive behavior
+   - Run `npm run lint` (`./bin/trmnlp lint`) to validate YAML, Liquid, and Framework 3.4 classes
+   - Run `npm run test` (`./bin/trmnlp test --report report`) to verify all layouts, devices, and orientations
+   - Run `npm run build` (`./bin/trmnlp build --png`) and `npm run layout:report` to inspect updated screenshots
 
 5. **Commit your changes**
    ```bash
@@ -82,7 +82,7 @@ Have an idea to make the template better?
 
 When adding features:
 - Update `README.md` if user-facing
-- Update `.github/copilot-instructions.md` if pattern-based
+- Update `AGENTS.md` or `.github/instructions/trmnl.instructions.md` if agent/workflow rules change
 - Add examples for new components
 - Keep documentation clear and concise
 
@@ -90,11 +90,11 @@ When adding features:
 
 All changes should be tested:
 
-- ✅ In TRMNL Markup Editor across all device sizes
-- ✅ With sample data and edge cases
+- ✅ `./bin/trmnlp lint` and `./bin/trmnlp test --report report` passing
+- ✅ With sample data and edge cases (empty state, long text, 12h/24h, highlight modes)
 - ✅ Error states and fallbacks
-- ✅ Responsive behavior (landscape/portrait)
-- ✅ Different bit-depths (1-bit, 2-bit, 4-bit, 8-bit)
+- ✅ Responsive behavior (TRMNL OG, TRMNL X, landscape & portrait)
+- ✅ Different bit-depths and color palettes (`1-bit`, `og_bwry`, `v2`)
 
 ## What We're Looking For
 
@@ -125,12 +125,10 @@ All changes should be tested:
 
 ## Questions?
 
-- Review [TRMNL Framework v3.2 Documentation](https://trmnl.com/framework/docs/3.2)
-- Review [TRMNL Framework v3.2 Enhancement Guide](https://trmnl.com/framework/docs/3.2/v3_enhancement_guide)
-- Review [TRMNL Framework v3.2 Upgrade Guide](https://trmnl.com/framework/docs/3.2/v3_upgrade_guide)
+- Review [TRMNL Framework 3.4 Documentation](https://trmnl.com/framework/docs/3.4)
 - Review [GETTING_STARTED.md](GETTING_STARTED.md)
 - Check [README.md](README.md)
-- Look at [.github/copilot-instructions.md](.github/copilot-instructions.md)
+- Look at [AGENTS.md](AGENTS.md) and [.github/instructions/trmnl.instructions.md](.github/instructions/trmnl.instructions.md)
 - Search existing issues/discussions
 
 ## Code of Conduct
@@ -139,4 +137,4 @@ Be respectful and constructive. This is a community for developers helping devel
 
 ---
 
-**Thank you for making this template better! 🙏**
+**Thank you for making this plugin better! 🙏**
