@@ -269,17 +269,17 @@
 
 {% comment %}
   SCHEDULE ROW - Single prayer row for Concept 2 timetable
-  Parameters: row_label, time, time_format, is_active, compact, icon
+  Parameters: row_label, time, time_format, is_active, compact, icon, portrait_roomy
 {% endcomment %}
 {% template schedule_row %}
-<div class="flex flex--row flex--between flex--center-y {% if compact %}px--2 py--1{% else %}px--3 py--1 lg:py--2{% endif %} {% if is_active %}bg--black text--white rounded{% else %}border--h-1{% endif %} w--full w--min-0">
+<div class="flex flex--row flex--between flex--center-y {% if compact %}px--2 py--1{% if portrait_roomy %} portrait:py--2 lg:portrait:py--3{% endif %}{% else %}px--3 py--1 lg:py--2{% endif %} {% if is_active %}bg--black text--white rounded{% else %}border--h-1{% endif %} w--full w--min-0">
   <div class="flex flex--row flex--center-y gap--xsmall w--min-0">
     {% if icon %}
       <img class="image image--adaptive {% if compact %}w--[18px] h--[18px] lg:w--[22px] lg:h--[22px]{% else %}w--[20px] h--[20px] lg:w--[26px] lg:h--[26px]{% endif %}" src="{{ icon }}" alt="">
     {% endif %}
-    <span class="label {% if compact %}label--small{% else %}label--small lg:label--base{% endif %} {% if is_active %}text--white{% endif %} w--min-0" data-clamp="1">{{ row_label }}</span>
+    <span class="label {% if compact %}label--small{% if portrait_roomy %} lg:portrait:label--base{% endif %}{% else %}label--small lg:label--base{% endif %} {% if is_active %}text--white{% endif %} w--min-0" data-clamp="1">{{ row_label }}</span>
   </div>
-  <span class="value {% if compact %}value--xsmall lg:value--small{% else %}value--small lg:value--base{% endif %} value--tnums {% if is_active %}text--white{% endif %} whitespace--nowrap">
+  <span class="value {% if compact %}value--xsmall lg:value--small{% if portrait_roomy %} lg:portrait:value--base{% endif %}{% else %}value--small lg:value--base{% endif %} value--tnums {% if is_active %}text--white{% endif %} whitespace--nowrap">
     {% if time_format == '12h' %}{% render "format_time_12h", time: time %}{% else %}{{ time }}{% endif %}
   </span>
 </div>
