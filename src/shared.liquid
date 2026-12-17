@@ -41,10 +41,12 @@
 {% endif %}
 
 {% assign resolved_instance = nil %}
-{% if show_hijri and hijri and hijri.day and hijri.month.en %}
-  {% assign resolved_instance = hijri.day | append: " " | append: hijri.month.en %}
-{% elsif address_value and address_value != "" %}
-  {% assign resolved_instance = address_value %}
+{% if prayer_data and timings.Fajr %}
+  {% if show_hijri and hijri and hijri.day and hijri.month.en %}
+    {% assign resolved_instance = hijri.day | append: " " | append: hijri.month.en %}
+  {% elsif address_value and address_value != "" %}
+    {% assign resolved_instance = address_value %}
+  {% endif %}
 {% endif %}
 
 {% comment %}

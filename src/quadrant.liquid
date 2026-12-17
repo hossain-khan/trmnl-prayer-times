@@ -24,8 +24,8 @@
         {% render "window_progress_bar", progress: window_progress %}
       </div>
 
-      {% comment %} Bottom 3x2 Stacked Mini-Grid (prevents label truncation & PM wrapping) {% endcomment %}
-      <div class="grid grid--cols-3 gap--xsmall w--full w--min-0">
+      {% comment %} Bottom Mini-Grid: 3 cols landscape, 2 cols portrait (prevents label truncation & PM wrapping) {% endcomment %}
+      <div class="grid grid--cols-3 portrait:grid--cols-2 md:portrait:grid--cols-2 lg:portrait:grid--cols-3 gap--xsmall w--full w--min-0">
         {% assign is_fajr = false %}{% if active_prayer == 'Fajr' %}{% assign is_fajr = true %}{% endif %}
         <div class="flex flex--col flex--center py--1 px--1 text--center {% if is_fajr %}bg--black text--white rounded{% else %}border--h-1{% endif %} w--full w--min-0">
           <span class="label label--small {% if is_fajr %}text--white{% endif %}">Fajr</span>

@@ -3,7 +3,7 @@
   "title": "Islamic Prayer Times — Layout Render Audit",
   "subtitle": "6 variations × 3 devices × 2 orientations × 4 views = 144 renderings",
   "updated_at": "2026-12-16",
-  "audited_commit": "bb50e79",
+  "audited_commit": "812d6b0",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
@@ -80,38 +80,7 @@
       "description": "12h times, Hijri shown, highlight_prayer_mode='current' at 06:00 local; next prayer Fajr at 11:10 AM with no active waqt."
     }
   },
-  "findings": {
-    "full-landscape-12h-hero-overlaps-arch": {
-      "severity": "broken",
-      "title": "Wide 12-hour hero time overlaps praying-arch icon in landscape full",
-      "description": "In landscape full renders of the after_midnight scenario, the 12-hour hero value \"11:10 AM\" overflows its flex column and its final glyph collides with the praying-arch illustration on og_png, og_bwry, and v2.",
-      "fix": "In src/full.liquid size the hero value for 12-hour/wide strings (e.g. select a smaller value--* class when time_format == \"12h\"), add gap--small between the text column and arch, and let the arch shrink (w--min-0) or move below in constrained landscape widths; verify with ./bin/trmnlp test --report report && npm run layout:report && npm run layout:audit."
-    },
-    "empty-state-titlebar-stale-location": {
-      "severity": "warning",
-      "title": "Empty-state title bar leaks stale configured location",
-      "description": "Across all empty/unconfigured renders, the body shows the \"Add Location\" error_state prompt while the title bar still displays \"Toronto\" from resolved_instance.",
-      "fix": "In src/shared.liquid only derive resolved_instance from hijri/address when prayer_data and timings.Fajr exist; otherwise leave resolved_instance nil so error_state renders without stale location metadata; verify with ./bin/trmnlp test --report report && npm run layout:report && npm run layout:audit."
-    },
-    "portrait-quadrant-12h-time-wrap": {
-      "severity": "warning",
-      "title": "12-hour times wrap onto two lines in OG portrait quadrant",
-      "description": "In 12-hour quadrant renderings on og_png and og_bwry portrait, values such as \"11:10 AM\", \"12:56 PM\", and \"5:28 PM\" split across two lines inside the 3x2 mini-grid cells.",
-      "fix": "In src/quadrant.liquid add whitespace--nowrap and step down the mini-grid value class (e.g. value--xsmall) when time_format == \"12h\" on portrait, or render a more compact time label; verify with ./bin/trmnlp test --report report && npm run layout:report && npm run layout:audit."
-    },
-    "half-vertical-landscape-empty-band": {
-      "severity": "warning",
-      "title": "TRMNL X landscape half_vertical leaves a large empty band",
-      "description": "On v2 landscape half_vertical renders for minimal, long_text, dense, toggled, and after_midnight, a large empty vertical gap separates the hero progress bar from the timetable rows because portrait-only arch and metadata are hidden in landscape.",
-      "fix": "In src/half_vertical.liquid balance landscape spacing with flex distribution or render compact arch/metadata when not portrait so hero and timetable fill the 400x480 card; verify with ./bin/trmnlp test --report report && npm run layout:report && npm run layout:audit."
-    },
-    "duplicate-city-full-when-hijri-hidden": {
-      "severity": "warning",
-      "title": "City duplicated in full view when Hijri date is hidden",
-      "description": "When show_hijri_date is false (minimal and toggled scenarios), full views show \"Toronto\" in both the date header right column and the title-bar instance on all devices.",
-      "fix": "In src/full.liquid render address_value in the header only when the title bar will not already show it (e.g. when resolved_instance is blank or equals the Hijri date), avoiding duplicate location text; verify with ./bin/trmnlp test --report report && npm run layout:report && npm run layout:audit."
-    }
-  },
+  "findings": {},
   "renderings": [
     {
       "id": "after_midnight-og_bwry-landscape-full",
@@ -120,11 +89,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/after_midnight-og_bwry-landscape-full.png",
-      "status": "broken",
-      "issue_ids": [
-        "full-landscape-12h-hero-overlaps-arch"
-      ],
-      "assessment": "Landscape hero '11:10 AM' collides with the praying-arch illustration; schedule and metadata otherwise render cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Landscape 12-hour hero '11:10 AM' clears the praying-arch icon with room to spare; timetable and metadata render cleanly. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "after_midnight-og_bwry-landscape-half_horizontal",
@@ -146,7 +113,7 @@
       "image": "tests/images/after_midnight-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "after_midnight-og_bwry-landscape-quadrant",
@@ -157,7 +124,7 @@
       "image": "tests/images/after_midnight-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
+      "assessment": "Compact next-prayer hero and 3x2 landscape prayer mini-grid render crisply with single-line times and no truncation. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "after_midnight-og_bwry-portrait-full",
@@ -168,7 +135,7 @@
       "image": "tests/images/after_midnight-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Full layout hierarchy, hero, night/sun metadata, and timetable render crisply without clipping. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "after_midnight-og_bwry-portrait-half_horizontal",
@@ -190,7 +157,7 @@
       "image": "tests/images/after_midnight-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "after_midnight-og_bwry-portrait-quadrant",
@@ -199,11 +166,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/after_midnight-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait-quadrant-12h-time-wrap"
-      ],
-      "assessment": "12-hour times wrap onto two lines inside the 3x2 mini-grid cells on OG portrait."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Compact next-prayer hero and 2x3 portrait prayer mini-grid render crisply with single-line times and no truncation. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "after_midnight-og_png-landscape-full",
@@ -212,11 +177,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/after_midnight-og_png-landscape-full.png",
-      "status": "broken",
-      "issue_ids": [
-        "full-landscape-12h-hero-overlaps-arch"
-      ],
-      "assessment": "Landscape hero '11:10 AM' collides with the praying-arch illustration; schedule and metadata otherwise render cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Landscape 12-hour hero '11:10 AM' clears the praying-arch icon with room to spare; timetable and metadata render cleanly. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "after_midnight-og_png-landscape-half_horizontal",
@@ -238,7 +201,7 @@
       "image": "tests/images/after_midnight-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "after_midnight-og_png-landscape-quadrant",
@@ -249,7 +212,7 @@
       "image": "tests/images/after_midnight-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
+      "assessment": "Compact next-prayer hero and 3x2 landscape prayer mini-grid render crisply with single-line times and no truncation. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "after_midnight-og_png-portrait-full",
@@ -260,7 +223,7 @@
       "image": "tests/images/after_midnight-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Full layout hierarchy, hero, night/sun metadata, and timetable render crisply without clipping. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "after_midnight-og_png-portrait-half_horizontal",
@@ -282,7 +245,7 @@
       "image": "tests/images/after_midnight-og_png-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "after_midnight-og_png-portrait-quadrant",
@@ -291,11 +254,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/after_midnight-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait-quadrant-12h-time-wrap"
-      ],
-      "assessment": "12-hour times wrap onto two lines inside the 3x2 mini-grid cells on OG portrait."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Compact next-prayer hero and 2x3 portrait prayer mini-grid render crisply with single-line times and no truncation. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "after_midnight-v2-landscape-full",
@@ -304,11 +265,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/after_midnight-v2-landscape-full.png",
-      "status": "broken",
-      "issue_ids": [
-        "full-landscape-12h-hero-overlaps-arch"
-      ],
-      "assessment": "Landscape hero '11:10 AM' collides with the praying-arch illustration; schedule and metadata otherwise render cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Landscape 12-hour hero '11:10 AM' clears the praying-arch icon with room to spare; timetable and metadata render cleanly. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "after_midnight-v2-landscape-half_horizontal",
@@ -328,11 +287,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/after_midnight-v2-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-vertical-landscape-empty-band"
-      ],
-      "assessment": "Hero and timetable are legible, but a large empty vertical band separates the progress bar from the Fajr row in TRMNL X landscape."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero progress bar and six timetable rows fill the card evenly with no excessive empty band. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "after_midnight-v2-landscape-quadrant",
@@ -343,7 +300,7 @@
       "image": "tests/images/after_midnight-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
+      "assessment": "Compact next-prayer hero and 3x2 landscape prayer mini-grid render crisply with single-line times and no truncation. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "after_midnight-v2-portrait-full",
@@ -354,7 +311,7 @@
       "image": "tests/images/after_midnight-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Full layout hierarchy, hero, night/sun metadata, and timetable render crisply without clipping. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "after_midnight-v2-portrait-half_horizontal",
@@ -376,7 +333,7 @@
       "image": "tests/images/after_midnight-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "after_midnight-v2-portrait-quadrant",
@@ -387,7 +344,7 @@
       "image": "tests/images/after_midnight-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
+      "assessment": "Compact next-prayer hero and 2x3 portrait prayer mini-grid render crisply with single-line times and no truncation. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
     },
     {
       "id": "dense-og_bwry-landscape-full",
@@ -398,7 +355,7 @@
       "image": "tests/images/dense-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Full layout hierarchy, hero, night/sun metadata, and timetable render crisply without clipping. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "dense-og_bwry-landscape-half_horizontal",
@@ -420,7 +377,7 @@
       "image": "tests/images/dense-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "dense-og_bwry-landscape-quadrant",
@@ -431,7 +388,7 @@
       "image": "tests/images/dense-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
+      "assessment": "Compact next-prayer hero and 3x2 landscape prayer mini-grid render crisply with single-line times and no truncation. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "dense-og_bwry-portrait-full",
@@ -442,7 +399,7 @@
       "image": "tests/images/dense-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Full layout hierarchy, hero, night/sun metadata, and timetable render crisply without clipping. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "dense-og_bwry-portrait-half_horizontal",
@@ -464,7 +421,7 @@
       "image": "tests/images/dense-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "dense-og_bwry-portrait-quadrant",
@@ -473,11 +430,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/dense-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait-quadrant-12h-time-wrap"
-      ],
-      "assessment": "12-hour times wrap onto two lines inside the 3x2 mini-grid cells on OG portrait."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Compact next-prayer hero and 2x3 portrait prayer mini-grid render crisply with single-line times and no truncation. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "dense-og_png-landscape-full",
@@ -488,7 +443,7 @@
       "image": "tests/images/dense-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Full layout hierarchy, hero, night/sun metadata, and timetable render crisply without clipping. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "dense-og_png-landscape-half_horizontal",
@@ -510,7 +465,7 @@
       "image": "tests/images/dense-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "dense-og_png-landscape-quadrant",
@@ -521,7 +476,7 @@
       "image": "tests/images/dense-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
+      "assessment": "Compact next-prayer hero and 3x2 landscape prayer mini-grid render crisply with single-line times and no truncation. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "dense-og_png-portrait-full",
@@ -532,7 +487,7 @@
       "image": "tests/images/dense-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Full layout hierarchy, hero, night/sun metadata, and timetable render crisply without clipping. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "dense-og_png-portrait-half_horizontal",
@@ -554,7 +509,7 @@
       "image": "tests/images/dense-og_png-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "dense-og_png-portrait-quadrant",
@@ -563,11 +518,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/dense-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait-quadrant-12h-time-wrap"
-      ],
-      "assessment": "12-hour times wrap onto two lines inside the 3x2 mini-grid cells on OG portrait."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Compact next-prayer hero and 2x3 portrait prayer mini-grid render crisply with single-line times and no truncation. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "dense-v2-landscape-full",
@@ -578,7 +531,7 @@
       "image": "tests/images/dense-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Full layout hierarchy, hero, night/sun metadata, and timetable render crisply without clipping. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "dense-v2-landscape-half_horizontal",
@@ -598,11 +551,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/dense-v2-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-vertical-landscape-empty-band"
-      ],
-      "assessment": "Hero and timetable are legible, but a large empty vertical band separates the progress bar from the Fajr row in TRMNL X landscape."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero progress bar and six timetable rows fill the card evenly with no excessive empty band. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "dense-v2-landscape-quadrant",
@@ -613,7 +564,7 @@
       "image": "tests/images/dense-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
+      "assessment": "Compact next-prayer hero and 3x2 landscape prayer mini-grid render crisply with single-line times and no truncation. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "dense-v2-portrait-full",
@@ -624,7 +575,7 @@
       "image": "tests/images/dense-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Full layout hierarchy, hero, night/sun metadata, and timetable render crisply without clipping. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "dense-v2-portrait-half_horizontal",
@@ -646,7 +597,7 @@
       "image": "tests/images/dense-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "dense-v2-portrait-quadrant",
@@ -657,7 +608,7 @@
       "image": "tests/images/dense-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
+      "assessment": "Compact next-prayer hero and 2x3 portrait prayer mini-grid render crisply with single-line times and no truncation. 12-hour times and Hijri metadata render cleanly (13:00 falls between Sunrise and Dhuhr so no active row is highlighted)."
     },
     {
       "id": "empty-og_bwry-landscape-full",
@@ -666,11 +617,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/empty-og_bwry-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Add Location fallback card is centered and clean, but the title bar still shows stale 'Toronto' metadata."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-og_bwry-landscape-half_horizontal",
@@ -679,11 +628,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/empty-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Setup prompt and corner ornaments render cleanly, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-og_bwry-landscape-half_vertical",
@@ -692,11 +639,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/empty-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Narrow setup prompt reflows cleanly, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-og_bwry-landscape-quadrant",
@@ -705,11 +650,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/empty-og_bwry-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Compact setup card is legible, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-og_bwry-portrait-full",
@@ -718,11 +661,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/empty-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Add Location fallback card is centered and clean, but the title bar still shows stale 'Toronto' metadata."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-og_bwry-portrait-half_horizontal",
@@ -731,11 +672,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/empty-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Setup prompt and corner ornaments render cleanly, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-og_bwry-portrait-half_vertical",
@@ -744,11 +683,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Narrow setup prompt reflows cleanly, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-og_bwry-portrait-quadrant",
@@ -757,11 +694,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/empty-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Compact setup card is legible, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-og_png-landscape-full",
@@ -770,11 +705,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/empty-og_png-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Add Location fallback card is centered and clean, but the title bar still shows stale 'Toronto' metadata."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-og_png-landscape-half_horizontal",
@@ -783,11 +716,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/empty-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Setup prompt and corner ornaments render cleanly, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-og_png-landscape-half_vertical",
@@ -796,11 +727,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/empty-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Narrow setup prompt reflows cleanly, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-og_png-landscape-quadrant",
@@ -809,11 +738,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/empty-og_png-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Compact setup card is legible, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-og_png-portrait-full",
@@ -822,11 +749,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/empty-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Add Location fallback card is centered and clean, but the title bar still shows stale 'Toronto' metadata."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-og_png-portrait-half_horizontal",
@@ -835,11 +760,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/empty-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Setup prompt and corner ornaments render cleanly, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-og_png-portrait-half_vertical",
@@ -848,11 +771,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Narrow setup prompt reflows cleanly, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-og_png-portrait-quadrant",
@@ -861,11 +782,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/empty-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Compact setup card is legible, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-v2-landscape-full",
@@ -874,11 +793,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/empty-v2-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Add Location fallback card is centered and clean, but the title bar still shows stale 'Toronto' metadata."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-v2-landscape-half_horizontal",
@@ -887,11 +804,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/empty-v2-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Setup prompt and corner ornaments render cleanly, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-v2-landscape-half_vertical",
@@ -900,11 +815,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/empty-v2-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Narrow setup prompt reflows cleanly, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-v2-landscape-quadrant",
@@ -913,11 +826,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/empty-v2-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Compact setup card is legible, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-v2-portrait-full",
@@ -926,11 +837,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/empty-v2-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Add Location fallback card is centered and clean, but the title bar still shows stale 'Toronto' metadata."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-v2-portrait-half_horizontal",
@@ -939,11 +848,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/empty-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Setup prompt and corner ornaments render cleanly, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-v2-portrait-half_vertical",
@@ -952,11 +859,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty-v2-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Narrow setup prompt reflows cleanly, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "empty-v2-portrait-quadrant",
@@ -965,11 +870,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/empty-v2-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-titlebar-stale-location"
-      ],
-      "assessment": "Compact setup card is legible, but the title bar still shows stale 'Toronto'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Add Location fallback card is clean and centered with no stale location metadata in the title bar."
     },
     {
       "id": "long_text-og_bwry-landscape-full",
@@ -980,7 +883,7 @@
       "image": "tests/images/long_text-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Full layout hierarchy, hero, night/sun metadata, and timetable render crisply without clipping. Long custom title, Hijri month, and 12-hour times fit cleanly."
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "long_text-og_bwry-landscape-half_horizontal",
@@ -1002,7 +905,7 @@
       "image": "tests/images/long_text-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. Long custom title, Hijri month, and 12-hour times fit cleanly."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "long_text-og_bwry-landscape-quadrant",
@@ -1013,7 +916,7 @@
       "image": "tests/images/long_text-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. Long custom title, Hijri month, and 12-hour times fit cleanly."
+      "assessment": "Compact next-prayer hero and 3x2 landscape prayer mini-grid render crisply with single-line times and no truncation. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "long_text-og_bwry-portrait-full",
@@ -1024,7 +927,7 @@
       "image": "tests/images/long_text-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Full layout hierarchy, hero, night/sun metadata, and timetable render crisply without clipping. Long custom title, Hijri month, and 12-hour times fit cleanly."
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "long_text-og_bwry-portrait-half_horizontal",
@@ -1046,7 +949,7 @@
       "image": "tests/images/long_text-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. Long custom title, Hijri month, and 12-hour times fit cleanly."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "long_text-og_bwry-portrait-quadrant",
@@ -1055,11 +958,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/long_text-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait-quadrant-12h-time-wrap"
-      ],
-      "assessment": "12-hour times wrap onto two lines inside the 3x2 mini-grid cells on OG portrait."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Compact next-prayer hero and 2x3 portrait prayer mini-grid render crisply with single-line times and no truncation. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "long_text-og_png-landscape-full",
@@ -1070,7 +971,7 @@
       "image": "tests/images/long_text-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Full layout hierarchy, hero, night/sun metadata, and timetable render crisply without clipping. Long custom title, Hijri month, and 12-hour times fit cleanly."
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "long_text-og_png-landscape-half_horizontal",
@@ -1092,7 +993,7 @@
       "image": "tests/images/long_text-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. Long custom title, Hijri month, and 12-hour times fit cleanly."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "long_text-og_png-landscape-quadrant",
@@ -1103,7 +1004,7 @@
       "image": "tests/images/long_text-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. Long custom title, Hijri month, and 12-hour times fit cleanly."
+      "assessment": "Compact next-prayer hero and 3x2 landscape prayer mini-grid render crisply with single-line times and no truncation. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "long_text-og_png-portrait-full",
@@ -1114,7 +1015,7 @@
       "image": "tests/images/long_text-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Full layout hierarchy, hero, night/sun metadata, and timetable render crisply without clipping. Long custom title, Hijri month, and 12-hour times fit cleanly."
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "long_text-og_png-portrait-half_horizontal",
@@ -1136,7 +1037,7 @@
       "image": "tests/images/long_text-og_png-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. Long custom title, Hijri month, and 12-hour times fit cleanly."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "long_text-og_png-portrait-quadrant",
@@ -1145,11 +1046,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/long_text-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait-quadrant-12h-time-wrap"
-      ],
-      "assessment": "12-hour times wrap onto two lines inside the 3x2 mini-grid cells on OG portrait."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Compact next-prayer hero and 2x3 portrait prayer mini-grid render crisply with single-line times and no truncation. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "long_text-v2-landscape-full",
@@ -1160,7 +1059,7 @@
       "image": "tests/images/long_text-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Full layout hierarchy, hero, night/sun metadata, and timetable render crisply without clipping. Long custom title, Hijri month, and 12-hour times fit cleanly."
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "long_text-v2-landscape-half_horizontal",
@@ -1180,11 +1079,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/long_text-v2-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-vertical-landscape-empty-band"
-      ],
-      "assessment": "Hero and timetable are legible, but a large empty vertical band separates the progress bar from the Fajr row in TRMNL X landscape."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero progress bar and six timetable rows fill the card evenly with no excessive empty band. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "long_text-v2-landscape-quadrant",
@@ -1195,7 +1092,7 @@
       "image": "tests/images/long_text-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. Long custom title, Hijri month, and 12-hour times fit cleanly."
+      "assessment": "Compact next-prayer hero and 3x2 landscape prayer mini-grid render crisply with single-line times and no truncation. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "long_text-v2-portrait-full",
@@ -1206,7 +1103,7 @@
       "image": "tests/images/long_text-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Full layout hierarchy, hero, night/sun metadata, and timetable render crisply without clipping. Long custom title, Hijri month, and 12-hour times fit cleanly."
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "long_text-v2-portrait-half_horizontal",
@@ -1228,7 +1125,7 @@
       "image": "tests/images/long_text-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. Long custom title, Hijri month, and 12-hour times fit cleanly."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "long_text-v2-portrait-quadrant",
@@ -1239,7 +1136,7 @@
       "image": "tests/images/long_text-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. Long custom title, Hijri month, and 12-hour times fit cleanly."
+      "assessment": "Compact next-prayer hero and 2x3 portrait prayer mini-grid render crisply with single-line times and no truncation. Long custom title, Hijri month, and 12-hour times fit cleanly."
     },
     {
       "id": "minimal-og_bwry-landscape-full",
@@ -1248,11 +1145,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/minimal-og_bwry-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "duplicate-city-full-when-hijri-hidden"
-      ],
-      "assessment": "Full hierarchy and 24-hour schedule render cleanly, but 'Toronto' is duplicated in the date header and title-bar instance."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-og_bwry-landscape-half_horizontal",
@@ -1263,7 +1158,7 @@
       "image": "tests/images/minimal-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour times and hidden Hijri state are honored."
+      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-og_bwry-landscape-half_vertical",
@@ -1274,7 +1169,7 @@
       "image": "tests/images/minimal-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. 24-hour times and hidden Hijri state are honored."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-og_bwry-landscape-quadrant",
@@ -1285,7 +1180,7 @@
       "image": "tests/images/minimal-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. 24-hour times and hidden Hijri state are honored."
+      "assessment": "Compact next-prayer hero and 3x2 landscape prayer mini-grid render crisply with single-line times and no truncation. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-og_bwry-portrait-full",
@@ -1294,11 +1189,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/minimal-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "duplicate-city-full-when-hijri-hidden"
-      ],
-      "assessment": "Full hierarchy and 24-hour schedule render cleanly, but 'Toronto' is duplicated in the date header and title-bar instance."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-og_bwry-portrait-half_horizontal",
@@ -1309,7 +1202,7 @@
       "image": "tests/images/minimal-og_bwry-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour times and hidden Hijri state are honored."
+      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-og_bwry-portrait-half_vertical",
@@ -1320,7 +1213,7 @@
       "image": "tests/images/minimal-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. 24-hour times and hidden Hijri state are honored."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-og_bwry-portrait-quadrant",
@@ -1331,7 +1224,7 @@
       "image": "tests/images/minimal-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. 24-hour times and hidden Hijri state are honored."
+      "assessment": "Compact next-prayer hero and 2x3 portrait prayer mini-grid render crisply with single-line times and no truncation. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-og_png-landscape-full",
@@ -1340,11 +1233,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/minimal-og_png-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "duplicate-city-full-when-hijri-hidden"
-      ],
-      "assessment": "Full hierarchy and 24-hour schedule render cleanly, but 'Toronto' is duplicated in the date header and title-bar instance."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-og_png-landscape-half_horizontal",
@@ -1355,7 +1246,7 @@
       "image": "tests/images/minimal-og_png-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour times and hidden Hijri state are honored."
+      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-og_png-landscape-half_vertical",
@@ -1366,7 +1257,7 @@
       "image": "tests/images/minimal-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. 24-hour times and hidden Hijri state are honored."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-og_png-landscape-quadrant",
@@ -1377,7 +1268,7 @@
       "image": "tests/images/minimal-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. 24-hour times and hidden Hijri state are honored."
+      "assessment": "Compact next-prayer hero and 3x2 landscape prayer mini-grid render crisply with single-line times and no truncation. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-og_png-portrait-full",
@@ -1386,11 +1277,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/minimal-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "duplicate-city-full-when-hijri-hidden"
-      ],
-      "assessment": "Full hierarchy and 24-hour schedule render cleanly, but 'Toronto' is duplicated in the date header and title-bar instance."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-og_png-portrait-half_horizontal",
@@ -1401,7 +1290,7 @@
       "image": "tests/images/minimal-og_png-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour times and hidden Hijri state are honored."
+      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-og_png-portrait-half_vertical",
@@ -1412,7 +1301,7 @@
       "image": "tests/images/minimal-og_png-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. 24-hour times and hidden Hijri state are honored."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-og_png-portrait-quadrant",
@@ -1423,7 +1312,7 @@
       "image": "tests/images/minimal-og_png-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. 24-hour times and hidden Hijri state are honored."
+      "assessment": "Compact next-prayer hero and 2x3 portrait prayer mini-grid render crisply with single-line times and no truncation. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-v2-landscape-full",
@@ -1432,11 +1321,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/minimal-v2-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "duplicate-city-full-when-hijri-hidden"
-      ],
-      "assessment": "Full hierarchy and 24-hour schedule render cleanly, but 'Toronto' is duplicated in the date header and title-bar instance."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-v2-landscape-half_horizontal",
@@ -1447,7 +1334,7 @@
       "image": "tests/images/minimal-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour times and hidden Hijri state are honored."
+      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-v2-landscape-half_vertical",
@@ -1456,11 +1343,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/minimal-v2-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-vertical-landscape-empty-band"
-      ],
-      "assessment": "Hero and timetable are legible, but a large empty vertical band separates the progress bar from the Fajr row in TRMNL X landscape."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero progress bar and six timetable rows fill the card evenly with no excessive empty band. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-v2-landscape-quadrant",
@@ -1471,7 +1356,7 @@
       "image": "tests/images/minimal-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. 24-hour times and hidden Hijri state are honored."
+      "assessment": "Compact next-prayer hero and 3x2 landscape prayer mini-grid render crisply with single-line times and no truncation. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-v2-portrait-full",
@@ -1480,11 +1365,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/minimal-v2-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "duplicate-city-full-when-hijri-hidden"
-      ],
-      "assessment": "Full hierarchy and 24-hour schedule render cleanly, but 'Toronto' is duplicated in the date header and title-bar instance."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-v2-portrait-half_horizontal",
@@ -1495,7 +1378,7 @@
       "image": "tests/images/minimal-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour times and hidden Hijri state are honored."
+      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-v2-portrait-half_vertical",
@@ -1506,7 +1389,7 @@
       "image": "tests/images/minimal-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. 24-hour times and hidden Hijri state are honored."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "minimal-v2-portrait-quadrant",
@@ -1517,7 +1400,7 @@
       "image": "tests/images/minimal-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. 24-hour times and hidden Hijri state are honored."
+      "assessment": "Compact next-prayer hero and 2x3 portrait prayer mini-grid render crisply with single-line times and no truncation. 24-hour times and hidden Hijri state are honored with city shown once in the title bar."
     },
     {
       "id": "toggled-og_bwry-landscape-full",
@@ -1526,11 +1409,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/toggled-og_bwry-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "duplicate-city-full-when-hijri-hidden"
-      ],
-      "assessment": "Fallback title, 24-hour times, and Dhuhr highlight are correct, but 'Toronto' is duplicated in the header and title-bar instance."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-og_bwry-landscape-half_horizontal",
@@ -1541,7 +1422,7 @@
       "image": "tests/images/toggled-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate."
+      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-og_bwry-landscape-half_vertical",
@@ -1552,7 +1433,7 @@
       "image": "tests/images/toggled-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-og_bwry-landscape-quadrant",
@@ -1563,7 +1444,7 @@
       "image": "tests/images/toggled-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate."
+      "assessment": "Compact next-prayer hero and 3x2 landscape prayer mini-grid render crisply with single-line times and no truncation. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-og_bwry-portrait-full",
@@ -1572,11 +1453,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/toggled-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "duplicate-city-full-when-hijri-hidden"
-      ],
-      "assessment": "Fallback title, 24-hour times, and Dhuhr highlight are correct, but 'Toronto' is duplicated in the header and title-bar instance."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-og_bwry-portrait-half_horizontal",
@@ -1587,7 +1466,7 @@
       "image": "tests/images/toggled-og_bwry-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate."
+      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-og_bwry-portrait-half_vertical",
@@ -1598,7 +1477,7 @@
       "image": "tests/images/toggled-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-og_bwry-portrait-quadrant",
@@ -1609,7 +1488,7 @@
       "image": "tests/images/toggled-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate."
+      "assessment": "Compact next-prayer hero and 2x3 portrait prayer mini-grid render crisply with single-line times and no truncation. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-og_png-landscape-full",
@@ -1618,11 +1497,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/toggled-og_png-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "duplicate-city-full-when-hijri-hidden"
-      ],
-      "assessment": "Fallback title, 24-hour times, and Dhuhr highlight are correct, but 'Toronto' is duplicated in the header and title-bar instance."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-og_png-landscape-half_horizontal",
@@ -1633,7 +1510,7 @@
       "image": "tests/images/toggled-og_png-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate."
+      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-og_png-landscape-half_vertical",
@@ -1644,7 +1521,7 @@
       "image": "tests/images/toggled-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-og_png-landscape-quadrant",
@@ -1655,7 +1532,7 @@
       "image": "tests/images/toggled-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate."
+      "assessment": "Compact next-prayer hero and 3x2 landscape prayer mini-grid render crisply with single-line times and no truncation. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-og_png-portrait-full",
@@ -1664,11 +1541,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/toggled-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "duplicate-city-full-when-hijri-hidden"
-      ],
-      "assessment": "Fallback title, 24-hour times, and Dhuhr highlight are correct, but 'Toronto' is duplicated in the header and title-bar instance."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-og_png-portrait-half_horizontal",
@@ -1679,7 +1554,7 @@
       "image": "tests/images/toggled-og_png-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate."
+      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-og_png-portrait-half_vertical",
@@ -1690,7 +1565,7 @@
       "image": "tests/images/toggled-og_png-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-og_png-portrait-quadrant",
@@ -1701,7 +1576,7 @@
       "image": "tests/images/toggled-og_png-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate."
+      "assessment": "Compact next-prayer hero and 2x3 portrait prayer mini-grid render crisply with single-line times and no truncation. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-v2-landscape-full",
@@ -1710,11 +1585,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/toggled-v2-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "duplicate-city-full-when-hijri-hidden"
-      ],
-      "assessment": "Fallback title, 24-hour times, and Dhuhr highlight are correct, but 'Toronto' is duplicated in the header and title-bar instance."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-v2-landscape-half_horizontal",
@@ -1725,7 +1598,7 @@
       "image": "tests/images/toggled-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate."
+      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-v2-landscape-half_vertical",
@@ -1734,11 +1607,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/toggled-v2-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-vertical-landscape-empty-band"
-      ],
-      "assessment": "Hero and timetable are legible, but a large empty vertical band separates the progress bar from the Fajr row in TRMNL X landscape."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero progress bar and six timetable rows fill the card evenly with no excessive empty band. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-v2-landscape-quadrant",
@@ -1749,7 +1620,7 @@
       "image": "tests/images/toggled-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate."
+      "assessment": "Compact next-prayer hero and 3x2 landscape prayer mini-grid render crisply with single-line times and no truncation. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-v2-portrait-full",
@@ -1758,11 +1629,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/toggled-v2-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "duplicate-city-full-when-hijri-hidden"
-      ],
-      "assessment": "Fallback title, 24-hour times, and Dhuhr highlight are correct, but 'Toronto' is duplicated in the header and title-bar instance."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Full layout hierarchy, hero, metadata, and timetable render crisply without clipping. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-v2-portrait-half_horizontal",
@@ -1773,7 +1642,7 @@
       "image": "tests/images/toggled-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate."
+      "assessment": "Next-prayer hero and compact two-column timetable align cleanly with legible e-ink contrast. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-v2-portrait-half_vertical",
@@ -1784,7 +1653,7 @@
       "image": "tests/images/toggled-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Stacked hero, timetable rows, and date footer fit cleanly with balanced spacing. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate."
+      "assessment": "Stacked hero, timetable rows, and date footer fill the card evenly with balanced spacing. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     },
     {
       "id": "toggled-v2-portrait-quadrant",
@@ -1795,7 +1664,7 @@
       "image": "tests/images/toggled-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact next-prayer hero and 3x2 mini-grid render crisply without truncation. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate."
+      "assessment": "Compact next-prayer hero and 2x3 portrait prayer mini-grid render crisply with single-line times and no truncation. 24-hour format, hidden Hijri, fallback title, and next-mode Dhuhr highlight are accurate with city shown once in the title bar."
     }
   ]
 }
