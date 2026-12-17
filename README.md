@@ -61,7 +61,11 @@ npm run lint           # Static TRMNL lint checks (./bin/trmnlp lint)
 npm run test           # Headless browser RSpec suite (./bin/trmnlp test --report report)
 npm run build          # Render PNG previews to _build/ (./bin/trmnlp build --png)
 npm run layout:report  # Regenerate tests/LAYOUT_TESTS.md visual gallery
+npm run layout:sheets  # Tile 4 views per device/orientation into _build/contact-sheets/
+npm run layout:audit   # Validate docs/layout-audit JSON & regenerate HTML audit report
 ```
+
+> **Visual Layout Audit:** This repo includes the `trmnl-layout-audit` agent skill (`.claude/skills/trmnl-layout-audit/SKILL.md`) and persistent audit system under [`docs/layout-audit/`](docs/layout-audit/). Invoke `/trmnl-layout-audit` (or say *"run the layout audit"*) in your AI coding agent to regenerate screenshots, visually inspect every rendering, and update the report. See [`docs/layout-audit/README.md`](docs/layout-audit/README.md).
 
 See [Layout Test Gallery](tests/LAYOUT_TESTS.md) for rendered screenshots across devices, orientations, and data variations.
 
