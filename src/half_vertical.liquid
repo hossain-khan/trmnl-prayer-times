@@ -33,7 +33,7 @@
       </div>
 
       {% comment %} Middle: Full 6-Row Timetable (expands to fill vertical space) {% endcomment %}
-      <div class="flex flex--col flex--between flex--grow gap--xsmall lg:portrait:gap--small w--full w--min-0 py--1">
+      <div class="flex flex--col flex--between grow gap--xsmall lg:portrait:gap--small w--full w--min-0 py--1">
         {% assign is_fajr = false %}{% if active_prayer == 'Fajr' %}{% assign is_fajr = true %}{% endif %}
         {% render "schedule_row", row_label: "Fajr", time: timings.Fajr, time_format: time_format, is_active: is_fajr, compact: true, portrait_roomy: true %}
 

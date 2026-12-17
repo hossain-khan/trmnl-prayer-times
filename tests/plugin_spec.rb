@@ -83,6 +83,30 @@ RSpec.describe 'Islamic Prayer Times' do
       expect(screen).to have_no_overflow
     end
 
+    it 'does not duplicate the location in full view when Hijri date is hidden' do
+      screen = trmnl.render(
+        view: 'full',
+        mocks:,
+        custom_fields: custom_fields.merge('show_hijri_date' => 'false')
+      )
+      expect(screen).to have_css('.title_bar .instance', text: 'Toronto')
+      expect(screen.text.scan('Toronto').size).to eq(1)
+      expect(screen).to have_no_overflow
+    end
+
+    it 'does not leak stale location metadata in the unconfigured empty state' do
+      empty_payload = { 'code' => 200, 'status' => 'OK', 'data' => nil }
+      empty_mocks = { polling_url => { json: empty_payload }, '*' => { json: empty_payload } }
+      %w[full half_horizontal half_vertical quadrant].each do |view|
+        screen = trmnl.render(view:, mocks: empty_mocks, custom_fields:)
+        expect(screen).to have_text('Location')
+        expect(screen).not_to have_css('.title_bar .instance')
+        expect(screen).not_to have_text('Toronto')
+        expect(screen).to have_no_overflow
+        expect(screen).to have_no_problems
+      end
+    end
+
     context 'across highlight_prayer_mode variations on OG and TRMNL X' do
       %w[current next off].each do |mode|
         %w[og_png v2].each do |device|
