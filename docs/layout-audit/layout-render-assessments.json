@@ -3,7 +3,7 @@
   "title": "Islamic Prayer Times — Layout Render Audit",
   "subtitle": "6 variations × 3 devices × 2 orientations × 4 views = 144 renderings",
   "updated_at": "2026-12-16",
-  "audited_commit": "03fa6b6",
+  "audited_commit": "bb50e79",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
