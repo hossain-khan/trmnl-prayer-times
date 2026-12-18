@@ -398,6 +398,14 @@ RSpec.describe 'Islamic Prayer Times' do
         now: '2025-01-01T11:00:00Z',
         fields: { 'time_format' => '12h', 'show_hijri_date' => 'true', 'highlight_prayer_mode' => 'current' },
         expected_text: '11:10 AM'
+      },
+      {
+        id: 'dark_mode',
+        label: 'Dark mode (inverted palette)',
+        payload: nil,
+        fields: {},
+        dark_mode: true,
+        expected_text: '11:10'
       }
     ]
 
@@ -424,14 +432,16 @@ RSpec.describe 'Islamic Prayer Times' do
                 scenario_mocks = {
                   polling_url => { json: payload }
                 }
-                screen = trmnl.render(
+                render_opts = {
                   view:,
                   device:,
                   orientation:,
                   now: scenario[:now] || '2025-01-01T18:00:00Z',
                   mocks: scenario_mocks,
                   custom_fields: custom_fields.merge(scenario[:fields])
-                )
+                }
+                render_opts[:dark_mode] = true if scenario[:dark_mode]
+                screen = trmnl.render(**render_opts)
                 expect(screen.text.gsub(/\s+/, ' ')).to include(scenario[:expected_text])
                 expect(screen).to have_no_cut_text
                 expect(screen).to have_no_overflow
