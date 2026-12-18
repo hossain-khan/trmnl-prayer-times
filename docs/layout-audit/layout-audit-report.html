@@ -395,29 +395,29 @@
       <div class="hero-top">
         <div>
           <h1>Islamic Prayer Times — Layout Render Audit</h1>
-          <p class="hero-sub">6 variations × 3 devices × 2 orientations × 4 views = 144 renderings</p>
+          <p class="hero-sub">7 variations × 3 devices × 2 orientations × 4 views = 168 renderings</p>
         </div>
         <div>
           <a class="btn-link" href="README.md">Audit Workflow README &rarr;</a>
         </div>
       </div>
       <div class="hero-meta">
-        <span>Updated: <strong>2026-12-16</strong></span>
-        <span>Commit: <strong class="mono-id">812d6b0</strong></span>
+        <span>Updated: <strong>2026-12-17</strong></span>
+        <span>Commit: <strong class="mono-id">b7e7b71</strong></span>
         <span>Source: <strong>tests/LAYOUT_TESTS.md / tests/images/</strong></span>
-        <span>Summary: <strong>✅ 144 · ⚠️ 0 · ❌ 0</strong></span>
+        <span>Summary: <strong>✅ 168 · ⚠️ 0 · ❌ 0</strong></span>
       </div>
     </header>
 
     <section class="stats-grid" aria-label="Audit Summary">
       <div class="stat-card">
         <div class="stat-label">Total Renderings</div>
-        <div class="stat-value">144</div>
+        <div class="stat-value">168</div>
         <div class="stat-pct">100.0% of tests/images/</div>
       </div>
       <div class="stat-card stat-card--pass">
         <div class="stat-label">✅ Pass</div>
-        <div class="stat-value">144</div>
+        <div class="stat-value">168</div>
         <div class="stat-pct">100.0%</div>
       </div>
       <div class="stat-card stat-card--warning">
@@ -579,6 +579,23 @@
               </td>
             </tr>
             
+            <tr>
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>Default sample data rendered with dark_mode: true across all devices, palettes, orientations, and views to verify white-on-black contrast, adaptive icons, and inverted title bar.</td>
+              <td class="num"><span class="pill pill--pass">24</span></td>
+              <td class="num"><span class="pill pill--warning">0</span></td>
+              <td class="num"><span class="pill pill--broken">0</span></td>
+              <td class="num"><strong>24</strong></td>
+              <td class="actions-col">
+                <button type="button" class="btn-link" data-jump-variation="dark_mode">
+                  Filter &rarr;
+                </button>
+              </td>
+            </tr>
+            
           </tbody>
         </table>
       </div>
@@ -625,6 +642,7 @@
 <option value="dense">Active prayer highlight with Hijri &amp; 12h (dense)</option>
 <option value="toggled">Next prayer mode with empty custom title (toggled)</option>
 <option value="after_midnight">Post-Midnight gap (no prayer highlighted) (after_midnight)</option>
+<option value="dark_mode">Dark mode (inverted palette) (dark_mode)</option>
         </select>
 
         <select id="filter-device" aria-label="Filter by device">
@@ -652,7 +670,7 @@
 
         <button type="button" id="filter-reset" class="btn-reset">Reset</button>
 
-        <span id="row-count" class="row-count">Showing 144 of 144</span>
+        <span id="row-count" class="row-count">Showing 168 of 168</span>
       </div>
 
       <div class="table-wrap">
@@ -1675,6 +1693,1014 @@
                 <span class="pill pill--pass">✅ Pass</span>
               </td>
               <td class="assessment-cell">Compact next-prayer hero and 2x3 portrait prayer mini-grid render crisply with single-line times and no truncation. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_bwry"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="dark_mode-og_bwry-landscape-full dark_mode dark mode (inverted palette) og_bwry trmnl og color (bwry) landscape full full pass dark-mode full view renders crisp white-on-black with readable date/hijri header, &#x27;next prayer&#x27; inverted badge, hero &#x27;17:28&#x27;, white progress bar, and 6-row schedule with adaptive arch and sunrise icons on og color (bwry).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_bwry-landscape-full.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_bwry-landscape-full"
+                >
+                  <img src="../../tests/images/dark_mode-og_bwry-landscape-full.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode full view renders crisp white-on-black with readable date/Hijri header, &#x27;NEXT PRAYER&#x27; inverted badge, hero &#x27;17:28&#x27;, white progress bar, and 6-row schedule with adaptive arch and sunrise icons on OG Color (BWRY).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_bwry"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="dark_mode-og_bwry-landscape-half_horizontal dark_mode dark mode (inverted palette) og_bwry trmnl og color (bwry) landscape half_horizontal half horizontal pass dark-mode half-horizontal hero &#x27;dhuhr 17:28&#x27; with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on og color (bwry).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_bwry-landscape-half_horizontal.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_bwry-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/dark_mode-og_bwry-landscape-half_horizontal.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode half-horizontal hero &#x27;Dhuhr 17:28&#x27; with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on OG Color (BWRY).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_bwry"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="dark_mode-og_bwry-landscape-half_vertical dark_mode dark mode (inverted palette) og_bwry trmnl og color (bwry) landscape half_vertical half vertical pass dark-mode half-vertical stacks inverted badge, hero &#x27;17:28&#x27;, white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on og color (bwry).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_bwry-landscape-half_vertical.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_bwry-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/dark_mode-og_bwry-landscape-half_vertical.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode half-vertical stacks inverted badge, hero &#x27;17:28&#x27;, white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on OG Color (BWRY).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_bwry"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="dark_mode-og_bwry-landscape-quadrant dark_mode dark mode (inverted palette) og_bwry trmnl og color (bwry) landscape quadrant quadrant pass dark-mode quadrant condenses inverted &#x27;next prayer&#x27; badge, hero &#x27;17:28&#x27;, white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on og color (bwry).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_bwry-landscape-quadrant.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_bwry-landscape-quadrant"
+                >
+                  <img src="../../tests/images/dark_mode-og_bwry-landscape-quadrant.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode quadrant condenses inverted &#x27;NEXT PRAYER&#x27; badge, hero &#x27;17:28&#x27;, white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on OG Color (BWRY).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_bwry"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="dark_mode-og_bwry-portrait-full dark_mode dark mode (inverted palette) og_bwry trmnl og color (bwry) portrait full full pass dark-mode full view renders crisp white-on-black with readable date/hijri header, &#x27;next prayer&#x27; inverted badge, hero &#x27;17:28&#x27;, white progress bar, and 6-row schedule with adaptive arch and sunrise icons on og color (bwry). portrait stacking preserves the same contrast and spacing.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_bwry-portrait-full.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_bwry-portrait-full"
+                >
+                  <img src="../../tests/images/dark_mode-og_bwry-portrait-full.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode full view renders crisp white-on-black with readable date/Hijri header, &#x27;NEXT PRAYER&#x27; inverted badge, hero &#x27;17:28&#x27;, white progress bar, and 6-row schedule with adaptive arch and sunrise icons on OG Color (BWRY). Portrait stacking preserves the same contrast and spacing.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_bwry"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="dark_mode-og_bwry-portrait-half_horizontal dark_mode dark mode (inverted palette) og_bwry trmnl og color (bwry) portrait half_horizontal half horizontal pass dark-mode half-horizontal hero &#x27;dhuhr 17:28&#x27; with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on og color (bwry). portrait stacking preserves the same contrast and spacing.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_bwry-portrait-half_horizontal.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_bwry-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/dark_mode-og_bwry-portrait-half_horizontal.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode half-horizontal hero &#x27;Dhuhr 17:28&#x27; with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on OG Color (BWRY). Portrait stacking preserves the same contrast and spacing.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_bwry"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="dark_mode-og_bwry-portrait-half_vertical dark_mode dark mode (inverted palette) og_bwry trmnl og color (bwry) portrait half_vertical half vertical pass dark-mode half-vertical stacks inverted badge, hero &#x27;17:28&#x27;, white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on og color (bwry). portrait stacking preserves the same contrast and spacing.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_bwry-portrait-half_vertical.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_bwry-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/dark_mode-og_bwry-portrait-half_vertical.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode half-vertical stacks inverted badge, hero &#x27;17:28&#x27;, white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on OG Color (BWRY). Portrait stacking preserves the same contrast and spacing.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_bwry"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="dark_mode-og_bwry-portrait-quadrant dark_mode dark mode (inverted palette) og_bwry trmnl og color (bwry) portrait quadrant quadrant pass dark-mode quadrant condenses inverted &#x27;next prayer&#x27; badge, hero &#x27;17:28&#x27;, white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on og color (bwry). portrait stacking preserves the same contrast and spacing.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_bwry-portrait-quadrant.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_bwry-portrait-quadrant"
+                >
+                  <img src="../../tests/images/dark_mode-og_bwry-portrait-quadrant.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode quadrant condenses inverted &#x27;NEXT PRAYER&#x27; badge, hero &#x27;17:28&#x27;, white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on OG Color (BWRY). Portrait stacking preserves the same contrast and spacing.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="dark_mode-og_png-landscape-full dark_mode dark mode (inverted palette) og_png trmnl og (monochrome) landscape full full pass dark-mode full view renders crisp white-on-black with readable date/hijri header, &#x27;next prayer&#x27; inverted badge, hero &#x27;17:28&#x27;, white progress bar, and 6-row schedule with adaptive arch and sunrise icons on og (1-bit).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_png-landscape-full.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_png-landscape-full"
+                >
+                  <img src="../../tests/images/dark_mode-og_png-landscape-full.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode full view renders crisp white-on-black with readable date/Hijri header, &#x27;NEXT PRAYER&#x27; inverted badge, hero &#x27;17:28&#x27;, white progress bar, and 6-row schedule with adaptive arch and sunrise icons on OG (1-bit).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="dark_mode-og_png-landscape-half_horizontal dark_mode dark mode (inverted palette) og_png trmnl og (monochrome) landscape half_horizontal half horizontal pass dark-mode half-horizontal hero &#x27;dhuhr 17:28&#x27; with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on og (1-bit).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_png-landscape-half_horizontal.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_png-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/dark_mode-og_png-landscape-half_horizontal.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode half-horizontal hero &#x27;Dhuhr 17:28&#x27; with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on OG (1-bit).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="dark_mode-og_png-landscape-half_vertical dark_mode dark mode (inverted palette) og_png trmnl og (monochrome) landscape half_vertical half vertical pass dark-mode half-vertical stacks inverted badge, hero &#x27;17:28&#x27;, white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on og (1-bit).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_png-landscape-half_vertical.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_png-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/dark_mode-og_png-landscape-half_vertical.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode half-vertical stacks inverted badge, hero &#x27;17:28&#x27;, white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on OG (1-bit).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="dark_mode-og_png-landscape-quadrant dark_mode dark mode (inverted palette) og_png trmnl og (monochrome) landscape quadrant quadrant pass dark-mode quadrant condenses inverted &#x27;next prayer&#x27; badge, hero &#x27;17:28&#x27;, white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on og (1-bit).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_png-landscape-quadrant.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_png-landscape-quadrant"
+                >
+                  <img src="../../tests/images/dark_mode-og_png-landscape-quadrant.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode quadrant condenses inverted &#x27;NEXT PRAYER&#x27; badge, hero &#x27;17:28&#x27;, white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on OG (1-bit).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="dark_mode-og_png-portrait-full dark_mode dark mode (inverted palette) og_png trmnl og (monochrome) portrait full full pass dark-mode full view renders crisp white-on-black with readable date/hijri header, &#x27;next prayer&#x27; inverted badge, hero &#x27;17:28&#x27;, white progress bar, and 6-row schedule with adaptive arch and sunrise icons on og (1-bit). portrait stacking preserves the same contrast and spacing.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_png-portrait-full.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_png-portrait-full"
+                >
+                  <img src="../../tests/images/dark_mode-og_png-portrait-full.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode full view renders crisp white-on-black with readable date/Hijri header, &#x27;NEXT PRAYER&#x27; inverted badge, hero &#x27;17:28&#x27;, white progress bar, and 6-row schedule with adaptive arch and sunrise icons on OG (1-bit). Portrait stacking preserves the same contrast and spacing.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="dark_mode-og_png-portrait-half_horizontal dark_mode dark mode (inverted palette) og_png trmnl og (monochrome) portrait half_horizontal half horizontal pass dark-mode half-horizontal hero &#x27;dhuhr 17:28&#x27; with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on og (1-bit). portrait stacking preserves the same contrast and spacing.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_png-portrait-half_horizontal.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_png-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/dark_mode-og_png-portrait-half_horizontal.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode half-horizontal hero &#x27;Dhuhr 17:28&#x27; with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on OG (1-bit). Portrait stacking preserves the same contrast and spacing.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="dark_mode-og_png-portrait-half_vertical dark_mode dark mode (inverted palette) og_png trmnl og (monochrome) portrait half_vertical half vertical pass dark-mode half-vertical stacks inverted badge, hero &#x27;17:28&#x27;, white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on og (1-bit). portrait stacking preserves the same contrast and spacing.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_png-portrait-half_vertical.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_png-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/dark_mode-og_png-portrait-half_vertical.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode half-vertical stacks inverted badge, hero &#x27;17:28&#x27;, white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on OG (1-bit). Portrait stacking preserves the same contrast and spacing.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="dark_mode-og_png-portrait-quadrant dark_mode dark mode (inverted palette) og_png trmnl og (monochrome) portrait quadrant quadrant pass dark-mode quadrant condenses inverted &#x27;next prayer&#x27; badge, hero &#x27;17:28&#x27;, white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on og (1-bit). portrait stacking preserves the same contrast and spacing.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_png-portrait-quadrant.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_png-portrait-quadrant"
+                >
+                  <img src="../../tests/images/dark_mode-og_png-portrait-quadrant.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode quadrant condenses inverted &#x27;NEXT PRAYER&#x27; badge, hero &#x27;17:28&#x27;, white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on OG (1-bit). Portrait stacking preserves the same contrast and spacing.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="dark_mode-v2-landscape-full dark_mode dark mode (inverted palette) v2 trmnl x landscape full full pass dark-mode full view renders crisp white-on-black with readable date/hijri header, &#x27;next prayer&#x27; inverted badge, hero &#x27;17:28&#x27;, white progress bar, and 6-row schedule with adaptive arch and sunrise icons on trmnl x (4-bit).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-v2-landscape-full.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-v2-landscape-full"
+                >
+                  <img src="../../tests/images/dark_mode-v2-landscape-full.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode full view renders crisp white-on-black with readable date/Hijri header, &#x27;NEXT PRAYER&#x27; inverted badge, hero &#x27;17:28&#x27;, white progress bar, and 6-row schedule with adaptive arch and sunrise icons on TRMNL X (4-bit).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="dark_mode-v2-landscape-half_horizontal dark_mode dark mode (inverted palette) v2 trmnl x landscape half_horizontal half horizontal pass dark-mode half-horizontal hero &#x27;dhuhr 17:28&#x27; with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on trmnl x (4-bit).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-v2-landscape-half_horizontal.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-v2-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/dark_mode-v2-landscape-half_horizontal.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode half-horizontal hero &#x27;Dhuhr 17:28&#x27; with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on TRMNL X (4-bit).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="dark_mode-v2-landscape-half_vertical dark_mode dark mode (inverted palette) v2 trmnl x landscape half_vertical half vertical pass dark-mode half-vertical stacks inverted badge, hero &#x27;17:28&#x27;, white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on trmnl x (4-bit).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-v2-landscape-half_vertical.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-v2-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/dark_mode-v2-landscape-half_vertical.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode half-vertical stacks inverted badge, hero &#x27;17:28&#x27;, white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on TRMNL X (4-bit).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="dark_mode-v2-landscape-quadrant dark_mode dark mode (inverted palette) v2 trmnl x landscape quadrant quadrant pass dark-mode quadrant condenses inverted &#x27;next prayer&#x27; badge, hero &#x27;17:28&#x27;, white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on trmnl x (4-bit).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-v2-landscape-quadrant.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-v2-landscape-quadrant"
+                >
+                  <img src="../../tests/images/dark_mode-v2-landscape-quadrant.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode quadrant condenses inverted &#x27;NEXT PRAYER&#x27; badge, hero &#x27;17:28&#x27;, white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on TRMNL X (4-bit).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="dark_mode-v2-portrait-full dark_mode dark mode (inverted palette) v2 trmnl x portrait full full pass dark-mode full view renders crisp white-on-black with readable date/hijri header, &#x27;next prayer&#x27; inverted badge, hero &#x27;17:28&#x27;, white progress bar, and 6-row schedule with adaptive arch and sunrise icons on trmnl x (4-bit). portrait stacking preserves the same contrast and spacing.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-v2-portrait-full.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-v2-portrait-full"
+                >
+                  <img src="../../tests/images/dark_mode-v2-portrait-full.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode full view renders crisp white-on-black with readable date/Hijri header, &#x27;NEXT PRAYER&#x27; inverted badge, hero &#x27;17:28&#x27;, white progress bar, and 6-row schedule with adaptive arch and sunrise icons on TRMNL X (4-bit). Portrait stacking preserves the same contrast and spacing.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="dark_mode-v2-portrait-half_horizontal dark_mode dark mode (inverted palette) v2 trmnl x portrait half_horizontal half horizontal pass dark-mode half-horizontal hero &#x27;dhuhr 17:28&#x27; with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on trmnl x (4-bit). portrait stacking preserves the same contrast and spacing.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-v2-portrait-half_horizontal.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-v2-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/dark_mode-v2-portrait-half_horizontal.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode half-horizontal hero &#x27;Dhuhr 17:28&#x27; with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on TRMNL X (4-bit). Portrait stacking preserves the same contrast and spacing.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="dark_mode-v2-portrait-half_vertical dark_mode dark mode (inverted palette) v2 trmnl x portrait half_vertical half vertical pass dark-mode half-vertical stacks inverted badge, hero &#x27;17:28&#x27;, white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on trmnl x (4-bit). portrait stacking preserves the same contrast and spacing.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-v2-portrait-half_vertical.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-v2-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/dark_mode-v2-portrait-half_vertical.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode half-vertical stacks inverted badge, hero &#x27;17:28&#x27;, white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on TRMNL X (4-bit). Portrait stacking preserves the same contrast and spacing.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="dark_mode-v2-portrait-quadrant dark_mode dark mode (inverted palette) v2 trmnl x portrait quadrant quadrant pass dark-mode quadrant condenses inverted &#x27;next prayer&#x27; badge, hero &#x27;17:28&#x27;, white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on trmnl x (4-bit). portrait stacking preserves the same contrast and spacing.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-v2-portrait-quadrant.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-v2-portrait-quadrant"
+                >
+                  <img src="../../tests/images/dark_mode-v2-portrait-quadrant.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode quadrant condenses inverted &#x27;NEXT PRAYER&#x27; badge, hero &#x27;17:28&#x27;, white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on TRMNL X (4-bit). Portrait stacking preserves the same contrast and spacing.</td>
               <td class="issues-cell"><span class="muted">None</span></td>
             </tr>
             

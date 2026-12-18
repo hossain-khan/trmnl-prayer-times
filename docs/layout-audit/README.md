@@ -15,7 +15,7 @@ A persistent, repeatable visual quality audit for every rendered layout screensh
 
 ## Current Coverage
 
-- **Matrix**: `6 variations × 3 devices × 2 orientations × 4 views = 144 renderings`
+- **Matrix**: `7 variations × 3 devices × 2 orientations × 4 views = 168 renderings` (including `dark_mode`)
 - **Source**: [`tests/LAYOUT_TESTS.md`](../../tests/LAYOUT_TESTS.md) & [`tests/images/`](../../tests/images/)
 - **Guarantee**: `scripts/generate-layout-audit-report.py` scans every `tests/images/*.png` on disk and exits non-zero if any screenshot is missing an assessment, has an invalid status, or references an unknown finding.
 
@@ -33,7 +33,7 @@ Status is **strictly derived** from `issue_ids` and each finding's `severity` (`
 |---|---|
 | **❌ Broken** | Horizontal or vertical overflow past the view slot; cut/clipped glyphs; overlapping hero, schedule, or date text; blank/unrendered view; missing required prayer data or setup prompt; broken/missing icons. |
 | **⚠️ Warning** | Functional and overflow-free, but visibly imperfect: misaligned hero value vs. title, ignored custom-field toggle (`time_format`, `show_hijri_date`, `highlight_prayer_mode`, `custom_title`), stale metadata leaking into the unconfigured empty state, unreadable low-contrast text on 1-bit/4-bit/BWRY panels, or premature `...` clamping / title-bar truncation where usable space exists. |
-| **✅ Pass** | Clean visual hierarchy, crisp alignment, readable e-ink contrast (1-bit, 4-bit, BWRY, 6-color), intentional clamping only where space is genuinely exhausted, and accurate behavior for toggles and empty states. |
+| **✅ Pass** | Clean visual hierarchy, crisp alignment, readable e-ink contrast (1-bit, 4-bit, BWRY, 6-color, and inverted dark mode), adapted chart/title-bar/icon colors, intentional clamping only where space is genuinely exhausted, and accurate behavior for toggles and empty states. |
 
 > **Note on intentional behavior**: Do not invent a warning for deliberate product decisions (e.g. compact `quadrant` intentionally condensing details, Arabic+English prayer labels, or synthetic test timestamps). Record those as neutral observations in `assessment`.
 
@@ -88,7 +88,7 @@ python3 scripts/generate-contact-sheets.py
 
 ## Running the Audit (Islamic Prayer Times)
 
-This repository was synced from `hossain-khan/trmnl-plugin-template` v1.3.0. The audit stored in [`layout-render-assessments.json`](layout-render-assessments.json) covers the Islamic Prayer Times test matrix (`empty`, `minimal`, `long_text`, `dense`, `toggled`, `after_midnight` across `og_png`, `og_bwry`, and `v2`). Re-run the audit after template, test, or scenario changes:
+This repository was synced from `hossain-khan/trmnl-plugin-template` v1.3.0. The audit stored in [`layout-render-assessments.json`](layout-render-assessments.json) covers the Islamic Prayer Times test matrix (`empty`, `minimal`, `long_text`, `dense`, `toggled`, `after_midnight`, `dark_mode` across `og_png`, `og_bwry`, and `v2`). Re-run the audit after template, test, or scenario changes:
 
 - **One-step (Agent Skill):** Invoke `/trmnl-layout-audit` (or tell your AI agent *"run the `trmnl-layout-audit` skill"*). The bundled skill at [`.claude/skills/trmnl-layout-audit/SKILL.md`](../../.claude/skills/trmnl-layout-audit/SKILL.md) regenerates screenshots, builds contact sheets, visually inspects every PNG, updates `layout-render-assessments.json`, and runs `npm run layout:audit`.
 - **Manual / Copy-Paste fallback:** If your AI harness does not auto-load `.claude/skills/`, regenerate screenshots (`./bin/trmnlp lint && ./bin/trmnlp test --report report && npm run layout:report && npm run layout:sheets`) and paste the **Copy-Paste AI Reviewer Prompt** below into your agent.

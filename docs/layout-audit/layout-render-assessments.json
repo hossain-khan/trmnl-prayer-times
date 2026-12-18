@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "title": "Islamic Prayer Times — Layout Render Audit",
-  "subtitle": "6 variations × 3 devices × 2 orientations × 4 views = 144 renderings",
-  "updated_at": "2026-12-16",
-  "audited_commit": "812d6b0",
+  "subtitle": "7 variations × 3 devices × 2 orientations × 4 views = 168 renderings",
+  "updated_at": "2026-12-17",
+  "audited_commit": "b7e7b71",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
@@ -78,6 +78,10 @@
     "after_midnight": {
       "label": "Post-Midnight gap (no prayer highlighted)",
       "description": "12h times, Hijri shown, highlight_prayer_mode='current' at 06:00 local; next prayer Fajr at 11:10 AM with no active waqt."
+    },
+    "dark_mode": {
+      "label": "Dark mode (inverted palette)",
+      "description": "Default sample data rendered with dark_mode: true across all devices, palettes, orientations, and views to verify white-on-black contrast, adaptive icons, and inverted title bar."
     }
   },
   "findings": {},
@@ -345,6 +349,270 @@
       "status": "pass",
       "issue_ids": [],
       "assessment": "Compact next-prayer hero and 2x3 portrait prayer mini-grid render crisply with single-line times and no truncation. No prayer is highlighted in the post-Midnight gap and Fajr is shown as next prayer."
+    },
+    {
+      "id": "dark_mode-og_bwry-landscape-full",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/dark_mode-og_bwry-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode full view renders crisp white-on-black with readable date/Hijri header, 'NEXT PRAYER' inverted badge, hero '17:28', white progress bar, and 6-row schedule with adaptive arch and sunrise icons on OG Color (BWRY)."
+    },
+    {
+      "id": "dark_mode-og_bwry-landscape-half_horizontal",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-og_bwry-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode half-horizontal hero 'Dhuhr 17:28' with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on OG Color (BWRY)."
+    },
+    {
+      "id": "dark_mode-og_bwry-landscape-half_vertical",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-og_bwry-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode half-vertical stacks inverted badge, hero '17:28', white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on OG Color (BWRY)."
+    },
+    {
+      "id": "dark_mode-og_bwry-landscape-quadrant",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-og_bwry-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode quadrant condenses inverted 'NEXT PRAYER' badge, hero '17:28', white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on OG Color (BWRY)."
+    },
+    {
+      "id": "dark_mode-og_bwry-portrait-full",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/dark_mode-og_bwry-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode full view renders crisp white-on-black with readable date/Hijri header, 'NEXT PRAYER' inverted badge, hero '17:28', white progress bar, and 6-row schedule with adaptive arch and sunrise icons on OG Color (BWRY). Portrait stacking preserves the same contrast and spacing."
+    },
+    {
+      "id": "dark_mode-og_bwry-portrait-half_horizontal",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-og_bwry-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode half-horizontal hero 'Dhuhr 17:28' with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on OG Color (BWRY). Portrait stacking preserves the same contrast and spacing."
+    },
+    {
+      "id": "dark_mode-og_bwry-portrait-half_vertical",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-og_bwry-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode half-vertical stacks inverted badge, hero '17:28', white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on OG Color (BWRY). Portrait stacking preserves the same contrast and spacing."
+    },
+    {
+      "id": "dark_mode-og_bwry-portrait-quadrant",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-og_bwry-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode quadrant condenses inverted 'NEXT PRAYER' badge, hero '17:28', white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on OG Color (BWRY). Portrait stacking preserves the same contrast and spacing."
+    },
+    {
+      "id": "dark_mode-og_png-landscape-full",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/dark_mode-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode full view renders crisp white-on-black with readable date/Hijri header, 'NEXT PRAYER' inverted badge, hero '17:28', white progress bar, and 6-row schedule with adaptive arch and sunrise icons on OG (1-bit)."
+    },
+    {
+      "id": "dark_mode-og_png-landscape-half_horizontal",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode half-horizontal hero 'Dhuhr 17:28' with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on OG (1-bit)."
+    },
+    {
+      "id": "dark_mode-og_png-landscape-half_vertical",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode half-vertical stacks inverted badge, hero '17:28', white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on OG (1-bit)."
+    },
+    {
+      "id": "dark_mode-og_png-landscape-quadrant",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode quadrant condenses inverted 'NEXT PRAYER' badge, hero '17:28', white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on OG (1-bit)."
+    },
+    {
+      "id": "dark_mode-og_png-portrait-full",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/dark_mode-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode full view renders crisp white-on-black with readable date/Hijri header, 'NEXT PRAYER' inverted badge, hero '17:28', white progress bar, and 6-row schedule with adaptive arch and sunrise icons on OG (1-bit). Portrait stacking preserves the same contrast and spacing."
+    },
+    {
+      "id": "dark_mode-og_png-portrait-half_horizontal",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode half-horizontal hero 'Dhuhr 17:28' with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on OG (1-bit). Portrait stacking preserves the same contrast and spacing."
+    },
+    {
+      "id": "dark_mode-og_png-portrait-half_vertical",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode half-vertical stacks inverted badge, hero '17:28', white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on OG (1-bit). Portrait stacking preserves the same contrast and spacing."
+    },
+    {
+      "id": "dark_mode-og_png-portrait-quadrant",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode quadrant condenses inverted 'NEXT PRAYER' badge, hero '17:28', white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on OG (1-bit). Portrait stacking preserves the same contrast and spacing."
+    },
+    {
+      "id": "dark_mode-v2-landscape-full",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/dark_mode-v2-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode full view renders crisp white-on-black with readable date/Hijri header, 'NEXT PRAYER' inverted badge, hero '17:28', white progress bar, and 6-row schedule with adaptive arch and sunrise icons on TRMNL X (4-bit)."
+    },
+    {
+      "id": "dark_mode-v2-landscape-half_horizontal",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-v2-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode half-horizontal hero 'Dhuhr 17:28' with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on TRMNL X (4-bit)."
+    },
+    {
+      "id": "dark_mode-v2-landscape-half_vertical",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-v2-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode half-vertical stacks inverted badge, hero '17:28', white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on TRMNL X (4-bit)."
+    },
+    {
+      "id": "dark_mode-v2-landscape-quadrant",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-v2-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode quadrant condenses inverted 'NEXT PRAYER' badge, hero '17:28', white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on TRMNL X (4-bit)."
+    },
+    {
+      "id": "dark_mode-v2-portrait-full",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/dark_mode-v2-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode full view renders crisp white-on-black with readable date/Hijri header, 'NEXT PRAYER' inverted badge, hero '17:28', white progress bar, and 6-row schedule with adaptive arch and sunrise icons on TRMNL X (4-bit). Portrait stacking preserves the same contrast and spacing."
+    },
+    {
+      "id": "dark_mode-v2-portrait-half_horizontal",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-v2-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode half-horizontal hero 'Dhuhr 17:28' with white progress bar and two-column timetable stay legible white-on-black, with an inverted title bar and adaptive mosque icon on TRMNL X (4-bit). Portrait stacking preserves the same contrast and spacing."
+    },
+    {
+      "id": "dark_mode-v2-portrait-half_vertical",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-v2-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode half-vertical stacks inverted badge, hero '17:28', white progress bar, arch icon, all 6 timetable rows, and date footer cleanly white-on-black on TRMNL X (4-bit). Portrait stacking preserves the same contrast and spacing."
+    },
+    {
+      "id": "dark_mode-v2-portrait-quadrant",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-v2-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode quadrant condenses inverted 'NEXT PRAYER' badge, hero '17:28', white progress bar, and 2x3 prayer mini-grid cleanly on black with inverted title bar on TRMNL X (4-bit). Portrait stacking preserves the same contrast and spacing."
     },
     {
       "id": "dense-og_bwry-landscape-full",
